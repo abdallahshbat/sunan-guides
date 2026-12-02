@@ -1,989 +1,671 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- 2- تعديل نوع الخط: استخدام خطوط عربية عصرية -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الجمع بين الصحيحين</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- 10- تعديل الوصف: إزالة "بلجيكي" -->
-<title>Dates lova | شوكولاتة فاخرة محلّاة بالتمر</title>
-<meta name="description" content="Dates lova — شوكولاتة فاخرة محلّاة بالتمر الطبيعي. بدون سكر مصنّع، بدون زيوت مهدرجة، بدون مواد حافظة." />
-
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* =========================================================
-   متغيرات الألوان — 3- تعديل الألوان لتكون أكثر عصرية وفاتحة
-   ========================================================= */
-:root {
-  --gold: #C8964F;           /* ذهبي */
-  --gold-light: #E0B878;     /* ذهبي فاتح */
-  --brown-light: #8C6E54;    /* بني فاتح */
-  --cream: #F9F5F0;          /* كريمي فاتح جداً */
-  --white: #FFFFFF;          /* أبيض نقي */
-  --dark-text: #3E3E3E;      /* نص داكن (ليس أسود تماماً) */
-  --accent: #A8253B;         /* لون مميز للتركيز (مثل الرمان) */
-
-  --maxw: 1200px;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --font-main: 'Cairo', sans-serif;       /* خط النصوص الرئيسية */
-  --font-head: 'Noto Kufi Arabic', sans-serif; /* خط العناوين */
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--font-main);
-  background: var(--cream);
-  color: var(--dark-text);
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-h1, h2, h3, .display { font-family: var(--font-head); font-weight: 700; line-height: 1.25; }
-img { max-width: 100%; display: block; height: auto; }
-a { color: inherit; text-decoration: none; transition: color 0.3s; }
-
-/* =========================================================
-   نظام الصور المرقّمة — الرقم يظهر خلف الصورة ويختفي تلقائياً
-   عند وضع الصورة الحقيقية في مجلد image
-   ========================================================= */
-.img-slot {
-  position: relative;
-  background:
-    repeating-linear-gradient(135deg, rgba(200,150,79,.08) 0 14px, transparent 14px 28px),
-    linear-gradient(135deg, var(--gold-light), var(--brown-light));
-  overflow: hidden;
-}
-.img-slot img {
-  position: relative; z-index: 2;
-  width: 100%; height: 100%; display: block;
-}
-.img-slot .slot-badge {
-  position: absolute; z-index: 1; inset: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  color: var(--white); text-align: center; padding: 14px; pointer-events: none;
-}
-.img-slot .slot-badge .n {
-  font-family: var(--font-head); font-weight: 700;
-  font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1;
-  background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.6);
-  width: 64px; height: 64px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
-}
-.img-slot .slot-badge .desc { font-size: .8rem; font-weight: 600; max-width: 90%; line-height: 1.5; opacity: .95; }
-
-/* =========================================================
-   شريط التنقل (Navbar)
-   ========================================================= */
-.nav {
-  position: fixed; top: 0; right: 0; left: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 18px clamp(20px, 5vw, 60px);
-  transition: all 0.4s var(--ease);
-}
-.nav.scrolled {
-  background: rgba(255, 255, 255, 0.95); /* خلفية بيضاء شفافة */
-  backdrop-filter: blur(10px);
-  padding-top: 12px; padding-bottom: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-}
-/* 1- تعديل الشعار: استخدام الصورة */
-.nav .logo img { height: 56px; width: auto; /* تعديل حجم الشعار */ }
-/* خلفية بيضاء خلف الشعار قبل التمرير ليظهر فوق الواجهة الداكنة */
-.nav .logo {
-  background: rgba(255,255,255,.92); padding: 6px 12px; border-radius: 14px;
-  display: inline-flex; transition: all .4s var(--ease);
-}
-.nav.scrolled .logo { background: transparent; padding: 0; }
-/* 9- عبارة ديتسلوفا بالانجليزي فقط (تم استبدالها بالشعار الصوري) */
-
-.nav-links { display: flex; gap: 28px; align-items: center; }
-.nav-links a {
-  font-size: 0.95rem; color: var(--white); font-weight: 500; position: relative;
-}
-.nav.scrolled .nav-links a { color: var(--dark-text); }
-.nav-links a:hover { color: var(--gold); }
-.nav.scrolled .nav-links a:hover { color: var(--gold); }
-.nav-links a::after {
-  content: ""; position: absolute; bottom: -6px; right: 0; width: 0; height: 2px;
-  background: var(--gold); transition: width 0.3s var(--ease);
-}
-.nav-links a:hover::after { width: 100%; }
-.nav .nav-cta {
-  background: var(--gold); color: var(--white);
-  padding: 10px 24px; border-radius: 40px; font-weight: 600; font-size: 0.92rem;
-}
-.nav .nav-cta:hover { transform: translateY(-2px); background: var(--gold-light); box-shadow: 0 8px 20px rgba(200, 150, 79, 0.3); }
-.menu-btn {
-  display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 6px;
-}
-.menu-btn span { width: 26px; height: 2px; background: var(--white); transition: 0.3s; }
-.nav.scrolled .menu-btn span { background: var(--dark-text); }
-
-/* =========================================================
-   ١) الواجهة الرئيسية HERO
-   ========================================================= */
-.hero {
-  position: relative; min-height: 100vh; display: flex; align-items: center;
-  background: var(--brown-light); /* لون احتياطي */
-  overflow: hidden; color: var(--white); /* نص أبيض على خلفية غامقة */
-}
-/* 4- صورة افتراضية للواجهة الرئيسية */
-.hero-bg {
-  position: absolute; inset: 0; z-index: 1;
-  background-image: url('image/1.jpg'); /* صورة الواجهة رقم ١ */
-  background-size: cover; background-position: center;
-}
-.hero-bg::after {
-  content: ""; position: absolute; inset: 0; z-index: 2;
-  /* تدرج لوني لجعل النص مقروءاً */
-  background: linear-gradient(to left, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%);
-}
-/* شارة رقم الواجهة الرئيسية — تظهر في الزاوية وتختفي عند وضع صورة حقيقية */
-.hero-num {
-  position: absolute; z-index: 3; bottom: 24px; left: 24px;
-  background: rgba(0,0,0,.5); border: 2px solid rgba(255,255,255,.6); border-radius: 14px;
-  padding: 10px 16px; color: var(--white); font-size: .82rem; font-weight: 600; line-height: 1.6;
-}
-.hero-num b { font-family: var(--font-head); font-size: 1.3rem; display: block; }
-.hero-inner {
-  position: relative; z-index: 5;
-  max-width: var(--maxw); margin: 0 auto; width: 100%;
-  padding: 140px clamp(20px, 5vw, 60px) 60px;
-}
-.hero .eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  color: var(--gold); font-size: 1rem; font-weight: 600; letter-spacing: 1px;
-  margin-bottom: 20px;
-}
-.hero .eyebrow::before { content: ""; width: 30px; height: 2px; background: var(--gold); }
-.hero h1 {
-  font-size: clamp(2.8rem, 7vw, 5.5rem);
-  margin-bottom: 22px;
-}
-.hero h1 .hl { color: var(--gold); }
-/* 10- تعديل الوصف: إزالة "بلجيكي" */
-.hero .sub {
-  font-size: clamp(1.1rem, 2.2vw, 1.35rem); font-weight: 300; color: rgba(255, 255, 255, 0.9);
-  max-width: 46ch; margin-bottom: 40px;
-}
-.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
-.btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 16px 34px; border-radius: 50px; font-weight: 700; font-size: 1.05rem;
-  cursor: pointer; transition: all 0.3s var(--ease); border: none;
-  font-family: var(--font-main);
-}
-.btn-primary {
-  background: var(--gold); color: var(--white);
-  box-shadow: 0 10px 30px rgba(200, 150, 79, 0.3);
-}
-.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(200, 150, 79, 0.45); background: var(--gold-light); }
-.btn-ghost {
-  background: transparent; color: var(--white); border: 2px solid rgba(255, 255, 255, 0.5);
-}
-.btn-ghost:hover { border-color: var(--gold); color: var(--gold); background: rgba(255, 255, 255, 0.05); transform: translateY(-3px); }
-.scroll-hint {
-  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 5;
-  color: var(--white); font-size: 0.85rem; text-align: center; opacity: 0.7;
-  animation: bob 2s ease-in-out infinite;
-}
-.scroll-hint span { display: block; font-size: 1.4rem; margin-top: 4px; }
-@keyframes bob { 0%, 100% { transform: translateX(-50%) translateY(0) } 50% { transform: translateX(-50%) translateY(10px) } }
-
-/* =========================================================
-   ٢) الميزة التنافسية — قسم "بدون"
-   ========================================================= */
-.value { padding: clamp(80px, 12vw, 140px) clamp(20px, 5vw, 60px); background: var(--white); }
-.section-head { max-width: var(--maxw); margin: 0 auto 70px; text-align: center; }
-.section-head .eyebrow {
-  display: inline-block; color: var(--gold); font-size: 0.95rem; font-weight: 600;
-  letter-spacing: 1.5px; margin-bottom: 14px; text-transform: uppercase;
-}
-.section-head h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 18px; }
-.section-head p { font-size: 1.15rem; color: var(--brown-light); max-width: 54ch; margin: 0 auto; font-weight: 400; }
-
-/* 5- تعديل بلوك "ما الذي لن تجده": تصميم أنظف بدون شطب */
-.no-banner {
-  max-width: var(--maxw); margin: 0 auto 80px;
-  background: var(--cream); border-radius: 30px;
-  padding: clamp(40px, 6vw, 70px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
-  text-align: center;
-}
-.no-banner h3 {
-  color: var(--gold); font-size: 1.3rem; margin-bottom: 40px;
-}
-.no-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
-}
-.no-item {
-  background: var(--white); padding: 30px 20px; border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); transition: transform 0.3s;
-}
-.no-item:hover { transform: translateY(-5px); }
-.no-icon-wrapper {
-  width: 60px; height: 60px; margin: 0 auto 15px;
-  background: #FFF0F0; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-}
-/* استخدام أيقونة X واضحة بدلاً من الشطب */
-.no-icon { color: var(--accent); font-size: 1.8rem; font-weight: bold; }
-.no-word { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; color: var(--dark-text); display: block; margin-bottom: 8px; }
-.no-label { font-size: 0.95rem; color: var(--brown-light); }
-
-/* بطاقات المزايا */
-.feat-grid {
-  max-width: var(--maxw); margin: 0 auto;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
-}
-.feat-card {
-  background: var(--white); border-radius: 24px; padding: 40px 30px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
-  transition: all 0.3s var(--ease); text-align: center;
-}
-.feat-card:hover { transform: translateY(-8px); box-shadow: 0 25px 60px rgba(200, 150, 79, 0.15); }
-.feat-ico {
-  width: 70px; height: 70px; border-radius: 20px;
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
-  display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 24px; color: var(--white);
-  box-shadow: 0 10px 25px rgba(200, 150, 79, 0.3);
-}
-.feat-card h3 { font-size: 1.35rem; margin-bottom: 12px; }
-.feat-card p { font-size: 1rem; color: var(--brown-light); }
-
-/* =========================================================
-   ٣) قصة البراند
-   ========================================================= */
-.story {
-  padding: clamp(80px, 12vw, 140px) clamp(20px, 5vw, 60px);
-  background: var(--cream);
-}
-.story-inner {
-  max-width: var(--maxw); margin: 0 auto;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center;
-}
-.story-text .eyebrow { color: var(--gold); font-size: 1rem; font-weight: 600; letter-spacing: 1.5px; margin-bottom: 16px; display: block; }
-.story-text h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 26px; }
-/* 10- تعديل الوصف */
-.story-text p { font-size: 1.1rem; color: var(--brown-light); margin-bottom: 20px; max-width: 50ch; }
-.story-text .note { font-size: 0.9rem; color: var(--gold); font-style: italic; margin-top: 12px; opacity: 0.8; }
-/* 4- صورة افتراضية لقصة البراند */
-.story-img {
-  border-radius: 30px; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
-  aspect-ratio: 4 / 5;
-}
-.story-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s var(--ease); }
-.story-img:hover img { transform: scale(1.03); }
-
-/* =========================================================
-   ٤) معرض المنتجات
-   ========================================================= */
-.products { padding: clamp(80px, 12vw, 140px) clamp(20px, 5vw, 60px); background: var(--white); }
-.prod-grid {
-  max-width: var(--maxw); margin: 0 auto;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
-}
-.prod-card {
-  background: var(--white); border-radius: 24px; overflow: hidden;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s var(--ease);
-}
-.prod-card:hover { transform: translateY(-8px); box-shadow: 0 25px 60px rgba(200, 150, 79, 0.15); }
-/* 4- صور افتراضية للمنتجات */
-.prod-img { position: relative; padding-top: 100%; overflow: hidden; background: var(--cream); }
-.prod-img.img-slot img {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  object-fit: cover; transition: transform 0.6s var(--ease);
-}
-.prod-card:hover .prod-img img { transform: scale(1.08); }
-.prod-body { padding: 26px 24px 30px; text-align: center; }
-.prod-body h3 { font-size: 1.3rem; margin-bottom: 8px; }
-.prod-body p { font-size: 0.95rem; color: var(--brown-light); }
-.prod-cta { text-align: center; margin-top: 60px; }
-
-/* =========================================================
-   ٥) الجودة والتصنيع
-   ========================================================= */
-.quality {
-  padding: clamp(80px, 12vw, 140px) clamp(20px, 5vw, 60px);
-  background: var(--cream);
-}
-/* 4- صور افتراضية للمصنع */
-.q-gallery {
-  max-width: var(--maxw); margin: 0 auto 70px;
-  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 200px); gap: 20px;
-}
-.q-img { border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-.q-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
-.q-img:hover img { transform: scale(1.05); }
-.q-img.wide { grid-column: span 2; }
-.q-img.tall { grid-row: span 2; }
-
-.q-points {
-  max-width: var(--maxw); margin: 0 auto 60px;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
-  text-align: center;
-}
-.q-point .ico { font-size: 2.5rem; color: var(--gold); margin-bottom: 16px; }
-.q-point h3 { font-size: 1.3rem; margin-bottom: 10px; }
-.q-point p { font-size: 1rem; color: var(--brown-light); }
-.q-certs {
-  max-width: var(--maxw); margin: 0 auto;
-  display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; align-items: center;
-  padding-top: 50px; border-top: 1px solid rgba(200, 150, 79, 0.1);
-}
-/* 4- صور افتراضية للشهادات */
-.cert-img { height: 80px; width: 120px; border-radius: 10px; opacity: 0.85; transition: opacity 0.3s; }
-.cert-img:hover { opacity: 1; }
-.cert-img img { filter: grayscale(1); transition: filter .3s; }
-.cert-img:hover img { filter: grayscale(0); }
-
-/* =========================================================
-   ٦) شهادات الثقة
-   ========================================================= */
-.trust { padding: clamp(80px, 12vw, 140px) clamp(20px, 5vw, 60px); background: var(--white); }
-.stats {
-  max-width: var(--maxw); margin: 0 auto 80px;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
-  text-align: center;
-}
-.stat .num { font-family: var(--font-head); font-size: clamp(2.8rem, 5vw, 4rem); font-weight: 700; color: var(--gold); line-height: 1; }
-.stat .lbl { font-size: 1.1rem; color: var(--brown-light); margin-top: 12px; font-weight: 500; }
-.logos-row { max-width: var(--maxw); margin: 0 auto 80px; text-align: center; }
-.logos-row .mini-head { font-size: 1rem; color: var(--brown-light); letter-spacing: 1.5px; margin-bottom: 30px; font-weight: 600; }
-.logos { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; align-items: center; }
-/* 4- صور افتراضية لشعارات العملاء */
-.client-logo { height: 70px; width: 140px; border-radius: 8px; opacity: 0.85; transition: all 0.3s; }
-.client-logo:hover { opacity: 1; transform: translateY(-3px); }
-.client-logo img { filter: grayscale(1); transition: filter .3s; }
-.client-logo:hover img { filter: grayscale(0); }
-
-.quotes {
-  max-width: 900px; margin: 0 auto;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
-}
-.quote-card {
-  background: var(--cream); border-radius: 24px; padding: 40px 34px; position: relative;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.03);
-}
-.quote-card .mark { font-family: var(--font-head); font-size: 4rem; color: var(--gold); line-height: 0.5; opacity: 0.3; position: absolute; top: 30px; left: 30px; }
-.quote-card p { font-size: 1.1rem; color: var(--dark-text); margin-bottom: 22px; position: relative; z-index: 2; }
-.quote-card .who { font-size: 1rem; font-weight: 700; }
-.quote-card .who span { display: block; font-weight: 400; font-size: 0.9rem; color: var(--gold); margin-top: 4px; }
-
-/* =========================================================
-   ٩) طلبات الشركات B2B
-   ========================================================= */
-.b2b { padding: clamp(60px, 10vw, 100px) clamp(20px, 5vw, 60px); background: var(--white); }
-.b2b-inner {
-  max-width: var(--maxw); margin: 0 auto;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
-  background: var(--cream); /* لون فاتح */
-  border-radius: 30px; padding: clamp(40px, 6vw, 70px);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.05);
-}
-.b2b-text .eyebrow { color: var(--gold); font-size: 0.95rem; font-weight: 600; letter-spacing: 1.5px; margin-bottom: 16px; display: block; }
-.b2b-text h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px; }
-.b2b-text ul { list-style: none; margin-bottom: 32px; }
-.b2b-text li {
-  font-size: 1.1rem; margin-bottom: 12px; display: flex; gap: 14px; align-items: center;
-}
-.b2b-text li::before { content: "✓"; color: var(--gold); font-weight: bold; font-size: 1.2rem; }
-/* 4- صورة افتراضية لطلبات الشركات */
-.b2b-img { border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); aspect-ratio: 4 / 3; }
-.b2b-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* =========================================================
-   ٨) الأسئلة الشائعة FAQ
-   ========================================================= */
-.faq { padding: clamp(80px, 12vw, 140px) clamp(20px, 5vw, 60px); background: var(--cream); }
-.faq-list { max-width: 800px; margin: 0 auto; }
-.faq-item {
-  background: var(--white); border-radius: 18px; margin-bottom: 16px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02); overflow: hidden; transition: all 0.3s;
-}
-.faq-item.open { box-shadow: 0 15px 40px rgba(200, 150, 79, 0.1); }
-.faq-q {
-  width: 100%; text-align: right; background: none; border: none; cursor: pointer;
-  padding: 24px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
-  font-family: var(--font-main); font-size: 1.15rem; font-weight: 600; color: var(--dark-text);
-}
-.faq-q .plus { font-size: 1.6rem; color: var(--gold); transition: transform 0.3s var(--ease); }
-.faq-item.open .plus { transform: rotate(45deg); }
-.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease); }
-.faq-a p { padding: 0 30px 28px; color: var(--brown-light); font-size: 1.05rem; }
-
-/* =========================================================
-   ٧)+١٠) التواصل + النشرة (Footer)
-   ========================================================= */
-.connect {
-  padding: clamp(80px, 12vw, 140px) clamp(20px, 5vw, 60px) 0;
-  background: var(--brown-light); /* لون غامق للفوتر */
-  color: var(--white);
-}
-.connect-inner { max-width: var(--maxw); margin: 0 auto; text-align: center; }
-.connect h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 18px; }
-.connect .lead { font-size: 1.2rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 46px; max-width: 50ch; margin-inline: auto; }
-.wa-btn {
-  display: inline-flex; align-items: center; gap: 14px;
-  background: #25D366; color: var(--white); padding: 20px 46px; border-radius: 50px;
-  font-size: 1.25rem; font-weight: 700; box-shadow: 0 15px 40px rgba(37, 211, 102, 0.25);
-  transition: all 0.3s var(--ease);
-}
-.wa-btn:hover { transform: translateY(-5px); box-shadow: 0 25px 50px rgba(37, 211, 102, 0.4); background: #20bd5a; }
-.wa-btn svg { width: 28px; height: 28px; fill: currentColor; }
-.contact-meta { margin-top: 30px; color: rgba(255, 255, 255, 0.8); font-size: 1.05rem; }
-.contact-meta a { color: var(--gold); font-weight: 600; }
-
-/* السوشيال + الفوتر */
-.socials { display: flex; gap: 20px; justify-content: center; margin: 60px 0 50px; }
-.social-ico {
-  width: 54px; height: 54px; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1); color: var(--white);
-  display: flex; align-items: center; justify-content: center; transition: all 0.3s var(--ease);
-}
-.social-ico:hover { background: var(--gold); color: var(--white); transform: translateY(-5px); }
-.social-ico svg { width: 22px; height: 22px; fill: currentColor; }
-.footer-bar {
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 30px 0; text-align: center;
-  color: rgba(255, 255, 255, 0.6); font-size: 0.95rem;
-}
-.footer-bar b { color: var(--gold); font-weight: 600; }
-
-/* =========================================================
-   تأثيرات الظهور
-   ========================================================= */
-.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-.reveal.in { opacity: 1; transform: none; }
-@keyframes fadeUp { to { opacity: 1; transform: none; } }
-
-/* =========================================================
-   عناصر مضافة: عنوان مكبّر، عنوان المزايا، أيقونات الأرقام + نبض، كاروسيل
-   ========================================================= */
-/* (١) عنوان "لماذا Dates lova" مكبّر وأوضح */
-.section-head .eyebrow.eyebrow-lg {
-  font-size: clamp(1.3rem, 3vw, 1.7rem);
-  font-weight: 700; letter-spacing: 0.5px; text-transform: none;
-}
-
-/* (٣) عنوان قسم بطاقات المزايا */
-.feat-head { max-width: var(--maxw); margin: 0 auto 40px; text-align: center; }
-.feat-head h3 { color: var(--gold); font-size: clamp(1.3rem, 3vw, 1.7rem); }
-
-/* (٧) أيقونات الأرقام + نبضة بعد انتهاء العدّ */
-.stat .stat-ico { font-size: 2.2rem; line-height: 1; margin-bottom: 10px; }
-@keyframes numPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
-.stat .num.done { animation: numPulse 1.5s var(--ease) infinite; }
-
-/* نقاط الكاروسيل (تظهر على الجوال فقط) + تلميح الحركة */
-.carousel-dots { display: none; }
-@keyframes swipeNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
-
-/* =========================================================
-   7- استجابة الجوال (تمت المراجعة والتحسين)
-   ========================================================= */
-@media (max-width: 1024px) {
-  .hero-inner { padding-top: 120px; text-align: center; }
-  .hero .eyebrow { justify-content: center; }
-  .hero h1 { font-size: 4rem; margin-left: auto; margin-right: auto; }
-  .hero .sub { margin-left: auto; margin-right: auto; }
-  .hero-ctas { justify-content: center; }
-  .no-grid, .feat-grid, .prod-grid, .stats, .q-gallery { grid-template-columns: repeat(2, 1fr); }
-  .q-img.wide { grid-column: span 2; }
-  .story-inner, .b2b-inner, .quotes { grid-template-columns: 1fr; text-align: center; }
-  .story-text .eyebrow, .b2b-text .eyebrow { margin-inline: auto; }
-  .story-text p, .b2b-text ul { margin-inline: auto; }
-  .b2b-text li { justify-content: center; }
-  .story-img, .b2b-img { order: -1; margin-bottom: 40px; }
-}
-@media (max-width: 768px) {
-  .nav { padding: 15px 20px; }
-  /* 1- تعديل الشعار للجوال */
-  .nav .logo img { height: 42px; }
-  .nav-links {
-    position: fixed; top: 0; right: 0; bottom: 0; width: 80%; max-width: 320px;
-    background: var(--white); flex-direction: column; justify-content: center;
-    gap: 35px; transform: translateX(100%); transition: transform 0.4s var(--ease);
-    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1); z-index: 99;
-  }
-  .nav-links.show { transform: translateX(0); }
-  .nav-links a { font-size: 1.2rem; color: var(--dark-text); }
-  .menu-btn { display: flex; z-index: 101; }
-  .menu-btn span { background: var(--white); }
-  .nav.scrolled .menu-btn span { background: var(--dark-text); }
-  .nav .nav-cta { display: none; }
-
-  .hero h1 { font-size: 3rem; }
-
-  /* (٢) "ما الذي لن تجده": ٤ جنب بعض بحجم أصغر */
-  .no-banner { padding: 26px 14px; border-radius: 22px; }
-  .no-banner h3 { font-size: 1.05rem; margin-bottom: 20px; }
-  .no-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
-  .no-item { padding: 14px 5px; border-radius: 13px; }
-  .no-icon-wrapper { width: 32px; height: 32px; margin-bottom: 7px; }
-  .no-icon { font-size: 0.95rem; }
-  .no-word { font-size: 0.74rem; margin-bottom: 3px; }
-  .no-label { font-size: 0.58rem; line-height: 1.35; }
-
-  /* (٣) بطاقات المزايا: ٤ جنب بعض بحجم أصغر */
-  .feat-head { margin-bottom: 24px; }
-  .feat-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
-  .feat-card { padding: 16px 5px; border-radius: 15px; }
-  .feat-ico { width: 40px; height: 40px; font-size: 1.15rem; border-radius: 11px; margin-bottom: 10px; }
-  .feat-card h3 { font-size: 0.76rem; margin-bottom: 5px; }
-  .feat-card p { font-size: 0.58rem; line-height: 1.4; }
-
-  /* (٤) المنتجات: كاروسيل أفقي + نقاط + تلميح حركة مستمر */
-  .prod-grid {
-    display: flex; gap: 16px; overflow-x: auto;
-    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-    padding: 4px 0 10px; scrollbar-width: none;
-    animation: swipeNudge 2.4s var(--ease) infinite;
-  }
-  .prod-grid::-webkit-scrollbar { display: none; }
-  .prod-grid.user-scrolled { animation: none; }
-  .prod-card { flex: 0 0 80%; scroll-snap-align: center; }
-  .prod-grid .reveal { opacity: 1 !important; transform: none !important; }
-  .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
-  .carousel-dots .dot {
-    width: 8px; height: 8px; border-radius: 50%; padding: 0; border: none;
-    background: rgba(200, 150, 79, 0.3); cursor: pointer; transition: all 0.3s var(--ease);
-  }
-  .carousel-dots .dot.active { background: var(--gold); width: 22px; border-radius: 6px; }
-
-  /* (٥) معرض الجودة: موزاييك عمودين (خيار ب) */
-  .q-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 125px; gap: 10px; }
-  .q-img.wide { grid-column: span 2; }
-  .q-img.tall { grid-column: span 1; grid-row: span 1; }
-
-  /* (٦) نقاط الجودة: على سطر واحد */
-  .q-points { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .q-point .ico { font-size: 1.6rem; margin-bottom: 8px; }
-  .q-point h3 { font-size: 0.86rem; margin-bottom: 5px; }
-  .q-point p { font-size: 0.66rem; line-height: 1.45; }
-
-  /* (٧) الأرقام: كلهم على سطر واحد */
-  .stats { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .stat .stat-ico { font-size: 1.4rem; margin-bottom: 6px; }
-  .stat .num { font-size: 1.6rem; }
-  .stat .lbl { font-size: 0.62rem; margin-top: 5px; line-height: 1.35; }
-
-  /* (٨) آراء العملاء: كاروسيل أفقي + نقاط */
-  .quotes {
-    display: flex; gap: 16px; overflow-x: auto;
-    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-    padding: 4px 0 6px; scrollbar-width: none;
-  }
-  .quotes::-webkit-scrollbar { display: none; }
-  .quote-card { flex: 0 0 86%; scroll-snap-align: center; }
-  .quotes .reveal { opacity: 1 !important; transform: none !important; }
-
-  /* (١١) قصتنا: بطاقة موحّدة تربط الصورة بالنص */
-  .story-inner {
-    background: var(--white); border: 1px solid rgba(200, 150, 79, 0.18);
-    border-radius: 24px; padding: 16px; gap: 0; overflow: hidden;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06); text-align: center;
-  }
-  .story-img { order: -1; margin-bottom: 22px; aspect-ratio: 16 / 10; box-shadow: none; border-radius: 16px; }
-  .story-text { padding: 0 6px 6px; }
-
-  /* (١١) الشركات: تأطير الصورة داخل البطاقة */
-  .b2b-inner { padding: 20px 16px; }
-  .b2b-img { order: -1; margin-bottom: 22px; aspect-ratio: 16 / 10; border-radius: 16px; }
-
-  .hero-ctas { flex-direction: column; gap: 12px; }
-  .btn { justify-content: center; width: 100%; }
-}
+/* VOICE رسمي هادئ، وثيقة مؤسسية تُعرض على جمعيات علمية
+   IDEA رفّ مجلدات الجمع بين الصحيحين: كل فصل كتاب بلون، وكل إجراء بطاقة
+   PICTURE ستة مجلدات مرسومة بمراحلها الأربع الملونة
+   COLOUR أخضر سنن الداكن، ذهبي سنن، وأربعة ألوان وظيفية لمجموعات الإجراءات
+   TYPE Tajawal 800 للعناوين و Tajawal 400/500 للنص
+   LAYOUT حاسب: عنوان وأرقام بجانب الرف؛ جوال: عنوان، رف، بطاقات مربعين في الصف */
+:root{color-scheme:light dark;--bg:light-dark(#F4F1EA,#0B1F22);--paper:light-dark(#FFFFFF,#12292D);--ink:light-dark(#0F2F33,#EAF0EE);--mute:light-dark(#55696B,#A7BAB8);--line:light-dark(#DDD6C6,#24413F);--deep:#0F2F33;--deep2:#173F43;--gold:#CBB994;--goldd:light-dark(#9A8455,#D9C9A3);--a:#2A8C8C;--b:light-dark(#23566B,#5E9DB3);--c:#B98A3E;--d:light-dark(#8B5E4A,#C08B74);--ok:#3E8E6C;--bad:#B5483F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.2;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html.aos-on [data-aos]{opacity:0;transition:opacity .55s ease,transform .55s ease}
+html.aos-on [data-aos=fade-up]{transform:translateY(22px)}
+html.aos-on [data-aos=zoom-in]{transform:scale(.96)}
+html.aos-on [data-aos].aos-animate{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.aos-on [data-aos]{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<!-- ===================== شريط التنقل ===================== -->
-<!-- 8- إضافة تعريف للبلوك -->
-<nav class="nav" id="nav" aria-label="شريط التنقل الرئيسي">
-  <!-- 1- تعديل الشعار: استخدام الصورة المرفقة (ضعها باسم logo في مجلد image) -->
-  <a href="#" class="logo">
-    <img src="image/logo.png" alt="Dates lova - شعار">
-  </a>
-  <div class="nav-links" id="navLinks">
-    <a href="#value">المميزات</a>
-    <a href="#story">قصتنا</a>
-    <a href="#products">المنتجات</a>
-    <a href="#quality">الجودة</a>
-    <a href="#faq">الأسئلة</a>
-    <a href="#connect">تواصل</a>
-  </div>
-  <!-- 6- تعديل رابط الواتساب -->
-  <a href="https://wa.me/966551953821" class="nav-cta" target="_blank">اطلب الآن</a>
-  <button class="menu-btn" id="menuBtn" aria-label="القائمة"><span></span><span></span><span></span></button>
-</nav>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:3px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:6px max(4vw,16px);flex-wrap:wrap}
+.top b{font-size:15px;font-weight:700}
+.top nav{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
+.top nav a{color:#D9E6E3;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.hero{background:var(--deep);color:#fff;padding-bottom:0}
+.hero{padding-bottom:clamp(28px,4vw,60px)!important}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center}
+.logo{background:#fff;border-radius:14px;padding:10px 16px;display:inline-block;margin-bottom:22px}
+.logo img{height:64px;display:block;max-width:100%}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#C9DAD7;font-size:clamp(17px,1.5vw,19px);max-width:60ch;margin:16px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats.big .st{padding:18px 20px}
+.stats.big .st b{font-size:clamp(28px,4vw,46px)}
+.stats.big .st span{font-size:15px}
+.st{border:1px solid rgba(203,185,148,.35);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.st b{display:block;font-size:clamp(22px,3vw,32px);font-weight:800;color:var(--gold);line-height:1.1}
+.st span{font-size:13px;color:#C9DAD7;line-height:1.4;display:block}
+.shelf{display:flex;align-items:flex-end;gap:clamp(6px,1.2vw,14px);height:clamp(220px,30vw,330px);padding:0 4px}
+.vol{flex:1;display:flex;flex-direction:column;border-radius:8px 8px 0 0;overflow:hidden;background:#0B2427;border:1px solid rgba(203,185,148,.4);border-bottom:0}
+.vol .hd{padding:10px 4px 8px;text-align:center;color:var(--gold);font-weight:800;font-size:clamp(12px,1.4vw,16px);border-bottom:2px solid var(--gold)}
+.vol .sg{flex:1;display:flex;flex-direction:column}
+.vol .sg i{flex:1;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;border-top:1px solid rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
+.shelf-k{display:flex;flex-wrap:wrap;gap:6px 14px;color:#C9DAD7;font-size:13px;padding:12px 4px 18px}
+.shelf-k span{display:inline-flex;align-items:center;gap:6px}
+.shelf-k em{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media(max-width:820px){.hero-g{grid-template-columns:minmax(0,1fr)}.top nav{display:none}}
+</style>
+<header class="top"><div class="wrap">
+<b>الدليل الإجرائي · الجمع بين الصحيحين عن بُعد</b>
+<nav><a href="#chapters">الفصول</a><a href="#journey">رحلة الطالب</a><a href="#procs">الإجراءات</a><a href="#reports">التقارير</a><a href="#docs">المواد</a></nav>
+</div></header>
 
-<!-- ===================== ١) الواجهة الرئيسية HERO ===================== -->
-<!-- 8- إضافة تعريف للبلوك -->
-<!-- الصورة رقم ١: خلفية الواجهة الرئيسية → image/1.jpg -->
-<header class="hero" aria-label="الواجهة الرئيسية">
-  <div class="hero-bg"></div>
-  <div class="hero-num"><b>١</b>صورة الواجهة الرئيسية<br>image/1.jpg</div>
-  <div class="hero-inner">
-    <div class="eyebrow reveal">شوكولاتة فاخرة من قلب نجد</div>
-    <!-- 10- تعديل الوصف -->
-    <h1 class="reveal">شوكولاتة فاخرة <span class="hl">محلّاة بالتمر</span></h1>
-    <p class="sub reveal">حلاوة طبيعية من قلب التمر — بدون سكر مصنّع، بدون زيوت مهدرجة، بدون مواد حافظة، بدون نكهات صناعية.</p>
-    <div class="hero-ctas reveal">
-      <!-- 6- تعديل رابط الواتساب -->
-      <a href="https://wa.me/966551953821" class="btn btn-primary" target="_blank">تواصل لطلبك</a>
-      <a href="#products" class="btn btn-ghost">استعرض التشكيلة</a>
-    </div>
-  </div>
-  <div class="scroll-hint">اكتشف المزيد<span>↓</span></div>
-</header>
+<section class="hero band"><div class="wrap hero-g">
+<div>
+<div class="logo"><img src="logo.webp" alt="جمعية سنن التعليمية"></div>
+<h1>الدليل الإجرائي لبرنامج <span>حفظ الجمع بين الصحيحين</span> عن بُعد</h1>
+<p>كيف يُدار برنامج حفظ عن بُعد يوماً بيوم: من فتح الدفعة إلى إغلاقها، بإجراءات مرقّمة، وأدوار واضحة، ورصد يومي يحسب الالتزام والتصعيد آلياً.</p>
+</div>
+<div class="stats big">
+<div class="st"><b>2458</b><span>حديثاً في 6 مجلدات</span></div>
+<div class="st"><b>24</b><span>مرحلة تنتهي باختبار</span></div>
+<div class="st"><b>13</b><span>إجراءً تشغيلياً</span></div>
+<div class="st"><b>10</b><span>طلاب في الحلقة</span></div>
+</div>
 
-<!-- ===================== ٢) الميزة التنافسية ===================== -->
-<!-- 8- إضافة تعريف للبلوك -->
-<section class="value" id="value" aria-label="المميزات التنافسية">
-  <div class="section-head reveal">
-    <span class="eyebrow eyebrow-lg">لماذا Dates lova</span>
-    <h2>الفرق ليس في الطعم فقط</h2>
-    <p>أغلب الشوكولاتة الفاخرة تعتمد على السكر المصنّع. نحن اخترنا طريقاً آخر، طريق الطبيعة.</p>
-  </div>
+</div></section>
 
-  <!-- 5- تعديل بلوك "ما الذي لن تجده": تصميم أنظف وأكثر احترافية -->
-  <div class="no-banner reveal">
-    <h3>ما الذي لن تجده في منتجاتنا</h3>
-    <div class="no-grid">
-      <div class="no-item">
-        <div class="no-icon-wrapper"><span class="no-icon">✕</span></div>
-        <span class="no-word">سكر مصنّع</span><span class="no-label">نستخدم تمر طبيعي فقط</span>
-      </div>
-      <div class="no-item">
-        <div class="no-icon-wrapper"><span class="no-icon">✕</span></div>
-        <span class="no-word">زيوت مهدرجة</span><span class="no-label">مكونات نقية وصحية</span>
-      </div>
-      <div class="no-item">
-        <div class="no-icon-wrapper"><span class="no-icon">✕</span></div>
-        <span class="no-word">مواد حافظة</span><span class="no-label">نضمن لك الطزاجة</span>
-      </div>
-      <div class="no-item">
-        <div class="no-icon-wrapper"><span class="no-icon">✕</span></div>
-        <span class="no-word">نكهات صناعية</span><span class="no-label">نكهة أصيلة وغنية</span>
-      </div>
-    </div>
-  </div>
+<style>
+.sec-h{margin-bottom:20px}
+.sec-h h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+.sec-h p{margin:6px 0 0;color:var(--mute);max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.card{--k:var(--a);text-align:start;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--k);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(15,47,51,.5)}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent)}
+.card h3{font-size:18px;font-weight:800}
+.card p{margin:0;font-size:14px;color:var(--mute);line-height:1.6}
+.card .go{margin-top:auto;padding-top:4px;font-size:13px;font-weight:700;color:var(--k);display:flex;align-items:center;gap:4px}
+.card .no{font-size:13px;font-weight:800;color:var(--k)}
+.card.ch{--k:var(--a);border-top-color:var(--gold)}
+.card.ch .ic{color:var(--deep2);background:color-mix(in srgb,var(--gold) 26%,transparent)}
+:root[data-theme=dark] .card.ch .ic{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card.ch .ic{color:var(--gold)}}
+@media(max-width:600px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid.two .card{padding:12px;gap:4px}.grid.two .card p,.grid.two .card .go{display:none}.grid.two .card h3{font-size:15px}.grid.two .card .ic{width:38px;height:38px}}
+</style>
+<section class="band" id="chapters"><div class="wrap">
+<div class="sec-h" data-aos="fade-up"><h2>فصول الدليل</h2><p>اضغط أي فصل لفتحه، وتنقّل بين الفصول بزرّي التالي والسابق، ويبيّن لك الشريط أين وصلت وكم بقي.</p></div>
+<div class="grid two" id="chGrid"></div>
+</div></section>
 
-  <!-- بطاقات المزايا (طلب ٣: إضافة عنوان) -->
-  <div class="feat-head reveal">
-    <h3>ما الذي ستجده في منتجاتنا</h3>
-  </div>
-  <div class="feat-grid">
-    <div class="feat-card reveal"><div class="feat-ico">🌴</div><h3>محلّاة بالتمر</h3><p>نستبدل السكر المصنّع بحلاوة التمر الطبيعية — طعم فاخر وقيمة غذائية عالية.</p></div>
-    <!-- 10- تعديل الوصف -->
-    <div class="feat-card reveal"><div class="feat-ico">🍫</div><h3>شوكولاتة فاخرة</h3><p>مصنوعة من أجود أنواع حبوب الكاكاو — لتقديم تجربة تذوق استثنائية.</p></div>
-    <div class="feat-card reveal"><div class="feat-ico">🌿</div><h3>مكونات نظيفة</h3><p>خالية تماماً من أي إضافات غير مرغوبة، لنقدم لك منتجاً تثق به.</p></div>
-    <div class="feat-card reveal"><div class="feat-ico">🎁</div><h3>هدية راقية</h3><p>تغليف أنيق ومميز يناسب الإهداء في كافة المناسبات الخاصة والرسمية.</p></div>
-  </div>
-</section>
+<style>
+.jr{background:var(--deep2);color:#fff}
+.jr .sec-h p{color:#C9DAD7}
+.path{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.stp{position:relative;text-align:start;background:rgba(255,255,255,.06);border:1px solid rgba(203,185,148,.35);border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;gap:2px;color:#fff;transition:background .15s,border-color .15s}
+.stp:hover{background:rgba(255,255,255,.12);border-color:var(--gold)}
+.stp .ic{color:var(--gold);margin-bottom:4px}
+.stp b{font-size:15px}
+.stp span{font-size:13px;color:#C9DAD7;line-height:1.5}
+.stp .lk{margin-top:auto;padding-top:6px;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:4px}
+.stp .lk svg{width:16px;height:16px}
+.stp::after{content:"";position:absolute;top:50%;left:-9px;width:10px;height:2px;background:var(--gold)}
+.stp:last-child::after{display:none}
+@media(max-width:1000px){.path{grid-template-columns:repeat(4,minmax(0,1fr))}.stp:nth-child(4)::after{display:none}}
+@media(max-width:600px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.stp::after{display:none}}
+</style>
+<section class="band jr" id="journey"><div class="wrap">
+<div class="sec-h" data-aos="fade-up"><h2>رحلة الطالب في البرنامج</h2><p>ثماني محطات من التسجيل إلى الانتقال للمجلد التالي. اضغط أي محطة لترى الإجراء الذي يُنفَّذ فيها خطوة بخطوة.</p></div>
+<div class="path" id="path"></div>
+</div></section>
 
-<!-- ===================== ٣) قصة البراند ===================== -->
-<!-- 8- إضافة تعريف للبلوك -->
-<!-- الصورة رقم ٢: قصة البراند → image/2.jpg -->
-<section class="story" id="story" aria-label="قصة علامتنا التجارية">
-  <div class="story-inner">
-    <div class="story-text reveal">
-      <span class="eyebrow">قصتنا</span>
-      <h2>حين يلتقي التمر بالشوكولاتة</h2>
-      <!-- 10- تعديل الوصف -->
-      <p>بدأت فكرتنا من شغف بسيط: الجمع بين فخامة الشوكولاتة العالمية وحلاوة التمر الطبيعية من أرضنا. من قلب نجد، انطلقنا لنقدم منتجاً يوازن بين المذاق الرفيع والمكونات الصحية.</p>
-      <p>نؤمن أن الاستمتاع بالشوكولاتة لا يجب أن يكون مصحوباً بالذنب. لذلك، ننتقي تمورنا بعناية فائقة ونمزجها مع أجود أنواع الكاكاو، لنقدم لك تجربة غنية، طبيعية، وخالية من السكر المضاف.</p>
-    </div>
-    <div class="story-img img-slot reveal">
-      <!-- 4- صورة افتراضية لقصة البراند -->
-      <img src="image/2.jpg" alt="شيف يقوم بتحضير شوكولاتة التمر يدوياً" onerror="this.style.opacity=0">
-      <span class="slot-badge"><span class="n">٢</span><span class="desc">صورة قصة البراند<br>image/2.jpg</span></span>
-    </div>
-  </div>
-</section>
+<style>
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tab{--k:var(--a);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.tab em{width:10px;height:10px;border-radius:50%;background:var(--k)}
+.tab[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.tab[aria-pressed=true] em{background:#fff}
+.views{margin-inline-start:auto;display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.views button{border:0;background:none;padding:0 16px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
+.views button[aria-pressed=true]{background:var(--deep);color:#fff}
+.mapbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;overflow-x:auto;min-height:200px;display:grid;place-items:center}
+.mapbox svg{max-width:100%;height:auto}
+.mapbox .node{cursor:pointer}
+.mapbox .wait{color:var(--mute)}
+.maphint{display:none;font-size:13px;color:var(--mute);margin:8px 0 0}
+@media(max-width:700px){.mapbox{display:block}.mapbox svg{min-width:760px!important;max-width:none!important}.maphint{display:block}}
+</style>
+<section class="band" id="procs"><div class="wrap">
+<div class="sec-h" data-aos="fade-up"><h2>بطاقات الإجراءات</h2><p>ثلاثة عشر إجراءً في أربع مجموعات، لكل مجموعة لونها. اعرضها بطاقاتٍ، أو مخططاً يبيّن كيف يقود كل إجراء إلى الذي بعده.</p></div>
+<div class="bar"><div class="bar" id="tabs" style="margin:0"></div><div class="views" role="group" aria-label="طريقة العرض"><button id="vCards" aria-pressed="true"></button><button id="vMap" aria-pressed="false"></button></div></div>
+<div class="grid two" id="pGrid"></div>
+<div class="mapbox" id="pMap" hidden><span class="wait">جاري رسم المخطط…</span></div><p class="maphint" id="mHint" hidden>اسحب المخطط جانبياً لرؤيته كاملاً، واضغط أي إجراء لفتحه.</p>
+</div></section>
 
-<!-- ===================== ٤) معرض المنتجات ===================== -->
-<!-- 8- إضافة تعريف للبلوك -->
-<!-- الصور ٣ إلى ٦: المنتجات → image/3.jpg ... image/6.jpg -->
-<section class="products" id="products" aria-label="معرض منتجاتنا">
-  <div class="section-head reveal">
-    <span class="eyebrow">تشكيلتنا المختارة</span>
-    <h2>تذوق الفرق</h2>
-    <!-- 10- تعديل الوصف -->
-    <p>مجموعة متنوعة من الشوكولاتة الفاخرة المحلّاة بالتمر، تناسب كل الأذواق.</p>
-  </div>
-  <div class="prod-grid" id="prodTrack">
-    <!-- 4- صور منتجات افتراضية -->
-    <div class="prod-card reveal">
-      <div class="prod-img img-slot"><img src="image/3.jpg" alt="منتج شوكولاتة 1" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n">٣</span><span class="desc">صورة المنتج ١<br>image/3.jpg</span></span></div>
-      <div class="prod-body"><h3>بار الشوكولاتة الداكنة</h3><p>شوكولاتة غنية بنسبة 70% كاكاو مع قطع تمر الخلاص.</p></div>
-    </div>
-    <div class="prod-card reveal">
-      <div class="prod-img img-slot"><img src="image/4.jpg" alt="منتج شوكولاتة 2" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n">٤</span><span class="desc">صورة المنتج ٢<br>image/4.jpg</span></span></div>
-      <div class="prod-body"><h3>تمر مغطى بالشوكولاتة</h3><p>تمرات سكري فاخرة محشوة باللوز ومغطاة بطبقة غنية.</p></div>
-    </div>
-    <div class="prod-card reveal">
-      <div class="prod-img img-slot"><img src="image/5.jpg" alt="منتج شوكولاتة 3" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n">٥</span><span class="desc">صورة المنتج ٣<br>image/5.jpg</span></span></div>
-      <div class="prod-body"><h3>مكعبات الطاقة</h3><p>مزيج صحي من التمر، المكسرات، والكاكاو بدون إضافات.</p></div>
-    </div>
-    <div class="prod-card reveal">
-      <div class="prod-img img-slot"><img src="image/6.jpg" alt="منتج شوكولاتة 4" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n">٦</span><span class="desc">صورة المنتج ٤<br>image/6.jpg</span></span></div>
-      <div class="prod-body"><h3>علبة الإهداء الفاخرة</h3><p>تشكيلة مختارة من أفضل منتجاتنا في عبوة أنيقة.</p></div>
-    </div>
-  </div>
-  <div class="carousel-dots" id="prodDots" aria-hidden="true"></div>
-  <!-- 6- تعديل رابط الواتساب -->
-  <div class="prod-cta reveal"><a href="https://wa.me/966551953821" class="btn btn-primary" target="_blank">تواصل للطلب الآن</a></div>
-</section>
+<style>
+.rp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.rbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.rbox h3{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}
+.rbox h3 .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#fff;background:var(--deep)}
+.rbox p{margin:0;color:var(--mute)}
+.pages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pg{border:1px solid var(--line);border-radius:10px;padding:10px 8px;background:color-mix(in srgb,var(--gold) 12%,var(--paper));font-size:13px;line-height:1.4}
+.pg b{display:block;color:var(--goldd);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;border-radius:999px;padding:4px 12px;background:color-mix(in srgb,var(--a) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--a) 30%,transparent)}
+.cta{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--deep);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:12px 18px;min-height:48px;border-bottom:3px solid var(--gold)}
+.cta:hover{background:var(--deep2)}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sc{--k:var(--a);background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--k);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center}
+.sc .ti{grid-row:span 3;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent)}
+.sc b{font-size:15px}.sc em{font-style:normal;font-size:13px;font-weight:700;color:var(--k)}.sc span:last-child{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.rp{grid-template-columns:minmax(0,1fr)}.sched{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sched{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="reports" style="padding-top:0"><div class="wrap">
+<div class="sec-h" data-aos="fade-up"><h2>التقارير: لا يُجمع رقم واحد يدوياً</h2><p>رصد المعلم بعد كل جلسة يصبّ في ملف المتابعة، ومنه يُبنى التقرير الأسبوعي ولوحة التقارير تلقائياً.</p></div>
+<div class="rp">
+<div class="rbox" data-aos="fade-up">
+<h3><span class="ic" data-i="chart"></span>لوحة التقارير الحيّة</h3>
+<p>صفحة مرتبطة بملف المتابعة، تتحدث كل 30 ثانية، وتعرض الإجمالي التراكمي منذ بداية البرنامج:</p>
+<div class="chips"><span>حالات الطلاب</span><span>مكان الإقامة والجنسيات</span><span>الفئات العمرية</span><span>المستوى التعليمي</span><span>البرامج والمجلدات</span><span>الإنجاز العلمي</span><span>مستوى الضبط</span><span>جلسات المعلمين</span><span>الإجراءات الإشرافية</span><span>المراحل العلمية</span><span>الاتجاه الأسبوعي</span></div>
+<a class="cta" href="https://script.google.com/macros/s/AKfycbzz7zD4UMJWoadeQGBGxLGJjOkq4DZFcIkHkUGdXwgnWoa-N3XrRRfjxoGygc_YaHS22g/exec" target="_blank" rel="noopener"><span data-i="eye"></span>افتح لوحة التقارير</a>
+</div>
+<div class="rbox" data-aos="fade-up">
+<h3><span class="ic" data-i="mail"></span>التقرير الأسبوعي المؤتمت</h3>
+<p>يصل إلى الإدارة بالبريد كل أحد الساعة 8 صباحاً عن الأسبوع السابق، ومعه ملف PDF من خمس صفحات. يُحفظ الأسبوع في السجل بعد نجاح الإرسال فقط، وعند الفشل تُعاد المحاولة كل ساعة حتى 24 مرة.</p>
+<div class="pages">
+<div class="pg"><b>صفحة 1</b>المؤشرات والملخص التنفيذي</div>
+<div class="pg"><b>صفحة 2</b>تحليل الحفظ والحضور</div>
+<div class="pg"><b>صفحة 3</b>الطلاب والإجراءات</div>
+<div class="pg"><b>صفحة 4</b>المقارنة بالأسبوع السابق</div>
+<div class="pg"><b>صفحة 5</b>رسوم اتجاه آخر الأسابيع</div>
+</div>
+</div>
+</div>
+<div class="sched" id="sched"></div>
+</div></section>
 
-<!-- ===================== ٥) الجودة والتصنيع ===================== -->
-<!-- 8- إضافة تعريف للبلوك -->
-<!-- الصور ٧ إلى ١١: المصنع → image/7.jpg ... image/11.jpg | الصور ١٢ إلى ١٤: الشهادات -->
-<section class="quality" id="quality" aria-label="معايير الجودة والتصنيع">
-  <div class="section-head reveal">
-    <span class="eyebrow">صنعت بإتقان</span>
-    <h2>الجودة هي أساسنا</h2>
-    <p>نفخر بالشفافية في كل خطوة من خطوات إنتاجنا لضمان أعلى المعايير.</p>
-  </div>
-  <!-- 4- صور مصنع افتراضية -->
-  <div class="q-gallery reveal">
-    <div class="q-img wide img-slot"><img src="image/7.jpg" alt="عملية التصنيع" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n">٧</span><span class="desc">صورة المصنع<br>image/7.jpg</span></span></div>
-    <div class="q-img img-slot"><img src="image/8.jpg" alt="المكونات الخام" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n">٨</span><span class="desc">المكونات الخام<br>image/8.jpg</span></span></div>
-    <div class="q-img img-slot"><img src="image/9.jpg" alt="فحص الجودة" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n">٩</span><span class="desc">فحص الجودة<br>image/9.jpg</span></span></div>
-    <div class="q-img img-slot"><img src="image/10.jpg" alt="التغليف" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n">١٠</span><span class="desc">التغليف<br>image/10.jpg</span></span></div>
-    <div class="q-img img-slot"><img src="image/11.jpg" alt="المنتج النهائي" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n">١١</span><span class="desc">المنتج النهائي<br>image/11.jpg</span></span></div>
-  </div>
-  <div class="q-points">
-    <div class="q-point reveal"><div class="ico">🌍</div><h3>مكونات مختارة</h3><p>نستورد أجود أنواع الكاكاو ونختار أفضل التمور المحلية.</p></div>
-    <div class="q-point reveal"><div class="ico">🏭</div><h3>إنتاج محلي</h3><p>نصنع منتجاتنا في مصنعنا المجهز بأحدث التقنيات وبأيدي خبراء.</p></div>
-    <div class="q-point reveal"><div class="ico">✅</div><h3>جودة معتمدة</h3><p>نلتزم بأعلى معايير سلامة الغذاء ونحمل التراخيص اللازمة.</p></div>
-  </div>
-  <!-- 4- صور شهادات افتراضية -->
-  <div class="q-certs reveal">
-    <span class="cert-img img-slot"><img src="image/12.jpg" alt="شعار هيئة الغذاء والدواء" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n" style="width:40px;height:40px;font-size:1.1rem;margin-bottom:0">١٢</span></span></span>
-    <span class="cert-img img-slot"><img src="image/13.jpg" alt="شهادة الآيزو" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n" style="width:40px;height:40px;font-size:1.1rem;margin-bottom:0">١٣</span></span></span>
-    <span class="cert-img img-slot"><img src="image/14.jpg" alt="شهادة حلال" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n" style="width:40px;height:40px;font-size:1.1rem;margin-bottom:0">١٤</span></span></span>
-  </div>
-</section>
+<style>
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.doc{--k:var(--c);display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:72px;transition:border-color .15s,transform .15s}
+.doc:hover{border-color:var(--k);transform:translateY(-2px)}
+.doc .ti{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);flex:none}
+.doc b{display:block;font-size:15px}.doc small{color:var(--mute);font-size:13px}
+.doc>span:nth-child(2){flex:1}
+.doc>svg:last-child{color:var(--mute)}
+.foot{background:var(--deep);color:#C9DAD7;border-top:3px solid var(--gold)}
+.foot .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.foot .logo{margin:0}.foot .logo img{height:48px}
+.foot p{margin:0;font-size:14px}
+</style>
+<section class="band" id="docs" style="padding-top:0"><div class="wrap">
+<div class="sec-h" data-aos="fade-up"><h2>مواد البرنامج</h2><p>المواد التي يستلمها الطالب المقبول، متاحة للاطلاع.</p></div>
+<div class="docs" id="docsMain"></div>
+</div></section>
 
-<!-- ===================== ٦) شهادات الثقة ===================== -->
-<!-- 8- إضافة تعريف للبلوك -->
-<!-- الصور ١٥ إلى ١٨: شعارات العملاء → image/15.jpg ... image/18.jpg -->
-<section class="trust" id="trust" aria-label="آراء العملاء والشركاء">
-  <div class="section-head reveal">
-    <span class="eyebrow">شركاء النجاح</span>
-    <h2>ثقتكم بنا هي فخرنا</h2>
-  </div>
-  <div class="stats">
-    <div class="stat reveal"><div class="stat-ico">🏪</div><div class="num" data-count="25">0</div><div class="lbl">نقطة بيع معتمدة</div></div>
-    <div class="stat reveal"><div class="stat-ico">🏙️</div><div class="num" data-count="8">0</div><div class="lbl">مدن نغطيها</div></div>
-    <div class="stat reveal"><div class="stat-ico">👥</div><div class="num" data-count="5000" data-suffix="+">0</div><div class="lbl">عميل سعيد</div></div>
-    <div class="stat reveal"><div class="stat-ico">🍫</div><div class="num" data-count="35" data-suffix="+">0</div><div class="lbl">منتج متنوع</div></div>
-  </div>
-  <div class="logos-row reveal">
-    <div class="mini-head">نفخر بخدمة نخبة من الشركات والجهات</div>
-    <!-- 4- صور شعارات عملاء افتراضية -->
-    <div class="logos">
-      <span class="client-logo img-slot"><img src="image/15.jpg" alt="شعار عميل 1" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n" style="width:40px;height:40px;font-size:1.1rem;margin-bottom:0">١٥</span></span></span>
-      <span class="client-logo img-slot"><img src="image/16.jpg" alt="شعار عميل 2" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n" style="width:40px;height:40px;font-size:1.1rem;margin-bottom:0">١٦</span></span></span>
-      <span class="client-logo img-slot"><img src="image/17.jpg" alt="شعار عميل 3" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n" style="width:40px;height:40px;font-size:1.1rem;margin-bottom:0">١٧</span></span></span>
-      <span class="client-logo img-slot"><img src="image/18.jpg" alt="شعار عميل 4" onerror="this.style.opacity=0"><span class="slot-badge"><span class="n" style="width:40px;height:40px;font-size:1.1rem;margin-bottom:0">١٨</span></span></span>
-    </div>
-  </div>
-  <div class="quotes" id="quotesTrack">
-    <div class="quote-card reveal">
-      <div class="mark">”</div>
-      <p>تجربة استثنائية! الطعم المتوازن بين الشوكولاتة والتمر شيء لا يُقاوم. التغليف راقي جداً ومناسب للهدايا.</p>
-      <div class="who">أحمد العتيبي<span>الرياض</span></div>
-    </div>
-    <div class="quote-card reveal">
-      <div class="mark">”</div>
-      <p>أخيراً وجدت بديلاً صحياً ولذيذ للشوكولاتة التقليدية. أطفالي أحبوها جداً وأنا مطمئنة لمكوناتها الطبيعية.</p>
-      <div class="who">سارة محمد<span>جدة</span></div>
-    </div>
-  </div>
-  <div class="carousel-dots" id="quoteDots" aria-hidden="true"></div>
-</section>
+<footer class="band foot"><div class="wrap">
+<div class="logo"><img src="logo.webp" alt="جمعية سنن التعليمية"></div>
+<p>جمعية سنن التعليمية · قسم التعليم عن بُعد<br>الدليل الإجرائي، الإصدار الثالث · ديسمبر 2026</p>
+</div></footer>
+<style>
+.mod{position:fixed;inset:0;z-index:50;display:none;background:rgba(6,20,22,.6);padding:clamp(0px,3vw,32px)}
+.mod.on{display:flex;align-items:center;justify-content:center}
+.sheet{--k:var(--a);background:var(--bg);width:min(980px,100%);height:100%;max-height:100%;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.sh{background:var(--k);color:#fff;padding:16px clamp(16px,3vw,28px);display:flex;align-items:center;gap:12px}
+.sh .ic{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.sh small{display:block;font-size:13px;opacity:.85}
+.sh h2{font-size:clamp(20px,2.6vw,26px);font-weight:800}
+.x{margin-inline-start:auto;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center}
+.sb{overflow-y:auto;padding:clamp(16px,3vw,28px);flex:1}
+.sf{display:flex;gap:10px;padding:12px clamp(16px,3vw,28px);border-top:1px solid var(--line);background:var(--paper);align-items:center}
+.sf button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.sf button.pr{background:var(--k);border-color:var(--k);color:#fff}
 
-<!-- ===================== ٩) طلبات الشركات B2B ===================== -->
-<!-- 8- إضافة تعريف للبلوك -->
-<!-- الصورة رقم ١٩: طلبات الشركات → image/19.jpg -->
-<section class="b2b" id="b2b" aria-label="خدمات قطاع الأعمال">
-  <div class="b2b-inner reveal">
-    <div class="b2b-text">
-      <span class="eyebrow">حلول للشركات والمناسبات</span>
-      <h2>ارتقِ بهداياك المؤسسية</h2>
-      <ul>
-        <li>هدايا مصممة خصيصاً بشعار هويتك التجارية.</li>
-        <li>خيارات ضيافة فاخرة للمؤتمرات، الاجتماعات، والأفراح.</li>
-        <li>أسعار تنافسية خاصة للطلبات بالكميات الكبيرة.</li>
-      </ul>
-      <!-- 6- تعديل رابط الواتساب -->
-      <a href="https://wa.me/966551953821" class="btn btn-primary" target="_blank">تواصل مع فريق المبيعات</a>
-    </div>
-    <div class="b2b-img img-slot">
-      <!-- 4- صورة افتراضية لطلبات الشركات -->
-      <img src="image/19.jpg" alt="علبة هدايا فاخرة للشركات في غرفة اجتماعات" onerror="this.style.opacity=0">
-      <span class="slot-badge"><span class="n">١٩</span><span class="desc">صورة طلبات الشركات<br>image/19.jpg</span></span>
-    </div>
-  </div>
-</section>
+.sf button.pr{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.sf .nt{display:none}.meta{gap:6px}.meta div{padding:10px 12px}.mod{padding:0}.sheet{border-radius:0}}
+.sb h3{font-size:19px;font-weight:800;margin:22px 0 10px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.sb h3::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--k)}
+.sb h3:first-child{margin-top:0}
+.sb p{margin:0 0 10px}
+.sb ul,.sb ol{margin:0 0 12px;padding-inline-start:22px}
+.sb li{margin-bottom:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:color-mix(in srgb,var(--k) 14%,var(--paper));text-align:start;font-weight:800;padding:10px 12px;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.who{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--k) 14%,transparent);color:var(--ink);white-space:nowrap}
+.who.auto{background:color-mix(in srgb,var(--b) 16%,transparent)}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.meta div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.meta b{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:700}
+.meta b svg{color:var(--k);width:18px;height:18px}
+.note{border-inline-start:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--paper));border-radius:10px;padding:12px 14px;margin:6px 0 12px}
+.note.warn{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
+.esc{display:grid;gap:6px;margin:6px 0 14px}
+.esc div{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-weight:700}
+.esc div em{font-style:normal;margin-inline-start:auto;font-size:13px;color:var(--mute);font-weight:500}
+.esc .hot{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,var(--paper))}
+.esc .end{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
+.esc i{font-style:normal;text-align:center;color:var(--mute);line-height:1}
+.raci td.n b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:6px;font-size:13px}
+.r-n{background:color-mix(in srgb,var(--a) 22%,transparent)}.r-a{background:color-mix(in srgb,var(--c) 28%,transparent)}.r-c{background:color-mix(in srgb,var(--b) 20%,transparent)}.r-i{background:color-mix(in srgb,var(--mute) 18%,transparent)}
+@media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px}.stack thead{display:none}.stack tr{display:grid;padding:8px 10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px;font-weight:700}.stack td:empty{display:none}.stack td.n{text-align:start}}
 
-<!-- ===================== ٨) الأسئلة الشائعة FAQ ===================== -->
-<!-- 8- إضافة تعريف للبلوك -->
-<section class="faq" id="faq" aria-label="الأسئلة المتكررة">
-  <div class="section-head reveal">
-    <span class="eyebrow">لديكم أسئلة؟</span>
-    <h2>إجابات قد تهمك</h2>
-  </div>
-  <div class="faq-list">
-    <div class="faq-item reveal">
-      <button class="faq-q">هل المنتجات مناسبة لمتبعي الحميات؟<span class="plus">+</span></button>
-      <div class="faq-a"><p>نعم، منتجاتنا خالية من السكر المضاف وتعتمد على حلاوة التمر الطبيعية، مما يجعلها خياراً أفضل. ومع ذلك، ننصح دائماً بمراجعة المعلومات الغذائية واستشارة مختص إذا كنت تتبع حمية محددة.</p></div>
-    </div>
-    <!-- 10- تعديل الوصف -->
-    <div class="faq-item reveal">
-      <button class="faq-q">ما هو نوع الشوكولاتة المستخدمة؟<span class="plus">+</span></button>
-      <div class="faq-a"><p>نستخدم شوكولاتة فاخرة عالية الجودة (كوفرتشر) ذات نسبة كاكاو مرتفعة، لضمان المذاق الغني والقوام المثالي.</p></div>
-    </div>
-    <div class="faq-item reveal">
-      <button class="faq-q">كيف يمكنني معرفة نقاط البيع القريبة مني؟<span class="plus">+</span></button>
-      <div class="faq-a"><p>يمكنك التواصل معنا عبر الواتساب، وسنقوم بتزويدك بقائمة محدثة بأقرب الموزعين ونقاط البيع في مدينتك.</p></div>
-    </div>
-    <div class="faq-item reveal">
-      <button class="faq-q">هل يمكن تخصيص الطلبات للمناسبات الخاصة؟<span class="plus">+</span></button>
-      <div class="faq-a"><p>بالتأكيد! لدينا فريق متخصص لتلبية طلبات المناسبات، الأعراس، وهدايا الشركات، مع إمكانية تخصيص التغليف والمحتوى.</p></div>
-    </div>
-  </div>
-</section>
+.lead{font-size:17px;margin:0 0 14px}
+.cap{font-size:13px;color:var(--mute);margin:8px 0 12px}
+.kv{display:grid;gap:8px;margin:0 0 14px}
+.kv div{display:grid;grid-template-columns:minmax(9em,.35fr) minmax(0,1fr);gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv b{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.kv b svg{color:var(--k);width:20px;height:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin:0 0 14px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.tile .ti,.chain .ti,.rlist .ti{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);margin-bottom:4px}
+.tile b{font-size:16px}.tile span:last-child{font-size:14px;color:var(--mute);line-height:1.55}
+.tiles.roles .tile{border-top:4px solid var(--k)}
+.steps{list-style:none;margin:0 0 14px;padding:0;counter-reset:s;position:relative}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px 0;padding-inline-start:52px}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-weight:800;z-index:1}
+.steps li::after{content:"";position:absolute;inset-inline-start:17px;top:36px;bottom:0;width:2px;background:color-mix(in srgb,var(--k) 30%,transparent)}
+.steps li:last-child::after{display:none}
+.steps p{margin:4px 0 6px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin:0}
+.gl div{background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--k);border-radius:12px;padding:12px 14px}
+.gl dt{font-weight:800;font-size:16px}.gl dd{margin:2px 0 0;color:var(--mute);font-size:14px}
+.rlegend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.rgroup{margin-bottom:14px}.rgroup h4{font-size:14px;color:var(--mute);margin:0 0 6px}
+.rrow{display:grid;grid-template-columns:minmax(10em,.4fr) minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:6px}
+.rt{font-weight:700}.rps{display:flex;flex-wrap:wrap;gap:6px}
+[class^=rp-]{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:999px;padding:4px 12px;border:1px solid}
+[class^=rp-] b{font-weight:800}
+.rlegend [class^=rp-]::before,.rps [class^=rp-]::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.rp-own{color:#1F6E6E;border-color:#2A8C8C;background:color-mix(in srgb,#2A8C8C 16%,var(--paper))}
+.rp-exe{color:#23566B;border-color:#23566B;background:color-mix(in srgb,#23566B 10%,var(--paper))}
+.rp-apr{color:#86622A;border-color:#B98A3E;background:color-mix(in srgb,#B98A3E 16%,var(--paper))}
+.rp-con{color:#8B5E4A;border-color:#8B5E4A;background:color-mix(in srgb,#8B5E4A 10%,var(--paper))}
+.rp-inf{color:var(--mute);border-color:var(--line);background:var(--paper)}
+:root[data-theme=dark] [class^=rp-]{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) [class^=rp-]{color:var(--ink)}}
+.vbars{display:grid;gap:8px;margin:0 0 6px}
+.vb{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center}
+.vb b{font-size:14px}
+.vseg{display:flex;height:34px;border-radius:8px;overflow:hidden}
+.vseg span{display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;border-inline-start:1px solid rgba(0,0,0,.2)}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.chain div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative}
+.chain b{display:block;font-size:15px}.chain span:last-child{font-size:13px;color:var(--mute);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.big span{font-size:14px;padding:6px 14px;background:color-mix(in srgb,var(--k) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--k) 30%,transparent);border-radius:999px}
+.ded{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.ded div{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--k);border-radius:14px;padding:14px}
+.ded em{display:block;font-style:normal;font-size:30px;font-weight:800;color:var(--k);line-height:1.1;direction:ltr;text-align:end}
+.ded b{display:block}.ded span{font-size:13px;color:var(--mute)}
+.daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;margin:0 0 14px}
+.daily div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.daily em{display:grid;place-items:center;margin:0 auto 6px;width:34px;height:34px;border-radius:50%;background:var(--k);color:#fff;font-style:normal;font-weight:800}
+.daily b{display:block}.daily span{font-size:13px;color:var(--mute)}
+.rlist{display:grid;gap:8px}
+.rlist div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.rlist .ti{grid-row:span 2;margin:0}.rlist b{font-size:15px}.rlist em{font-style:normal;font-size:13px;font-weight:700;color:var(--k);white-space:nowrap}
+.rlist span:last-child{grid-column:2/-1;font-size:13px;color:var(--mute)}
+.risks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.risks div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.risks b{width:100%;font-size:16px}
+.bd{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.bd.l3{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.bd.l2{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}.bd.l1{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.risks p{width:100%;margin:4px 0 0;font-size:14px;display:flex;gap:6px;color:var(--ink)}.risks p svg{color:var(--ok);width:18px;height:18px;margin-top:3px}
+.docs{display:grid;gap:8px;margin:0 0 6px}
+.docs a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;min-height:52px}
+.docs a svg:first-child{color:var(--k)}.docs a span{flex:1}.docs a:hover{border-color:var(--k)}
+.esc .split{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;border:0;background:none}
+.esc .split span{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:1px solid}
+.esc .ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--paper))}
+.esc .end{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
+@media(max-width:700px){.chain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ded{grid-template-columns:minmax(0,1fr)}.kv div,.rrow{grid-template-columns:minmax(0,1fr);gap:4px}.esc .split{grid-template-columns:minmax(0,1fr)}.vb{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
 
-<!-- ===================== ٧)+١٠) التواصل + الفوتر ===================== -->
-<!-- 8- إضافة تعريف للبلوك -->
-<footer class="connect" id="connect" aria-label="معلومات التواصل والتذييل">
-  <div class="connect-inner">
-    <h2>نحن هنا لخدمتك</h2>
-    <p class="lead">لديك استفسار، اقتراح، أو ترغب في تقديم طلب؟ فريقنا جاهز للرد عليك مباشرة.</p>
+<style>
+.prog{background:var(--paper);border-bottom:1px solid var(--line);padding:10px clamp(16px,3vw,28px) 12px}
+.pinfo{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-bottom:8px;flex-wrap:wrap}
+.pinfo b{color:var(--ink)}
+.segs{display:flex;gap:4px}
+.segs button{flex:1;height:10px;border:0;border-radius:6px;padding:0;background:var(--line);position:relative}
+.segs button.done{background:color-mix(in srgb,var(--k) 55%,var(--line))}
+.segs button.cur{background:var(--k);height:10px;box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 25%,transparent)}
+.segs button::before{content:"";position:absolute;inset:-12px 0}
+.vfig{position:relative;height:300px;margin:0 0 6px}
+.mmd{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;display:grid;place-items:center;overflow-x:auto}
+.mmd svg{max-width:100%;height:auto}
+.linkbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--k);color:var(--ink);background:color-mix(in srgb,var(--k) 10%,var(--paper));border-radius:12px;padding:10px 16px;min-height:46px;font-weight:800;margin:0 0 14px}
+</style>
+<div class="mod" id="mod" role="dialog" aria-modal="true" aria-labelledby="mT">
+<div class="sheet" id="sheet">
+<div class="sh"><span class="ic" id="mI"></span><div><small id="mS"></small><h2 id="mT"></h2></div><button class="x" id="mX" aria-label="إغلاق"></button></div>
+<div class="prog"><div class="pinfo"><span id="pA"></span><span id="pB"></span></div><div class="segs" id="segs"></div></div>
+<div class="sb" id="mB"></div>
+<div class="sf"><button id="mP"></button><button class="pr" id="mN"></button></div>
+</div>
+</div>
 
-    <!-- 6- تعديل رابط الواتساب -->
-    <a class="wa-btn" href="https://wa.me/966551953821" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.515zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
-      تواصل معنا عبر واتساب
-    </a>
-
-    <div class="contact-meta">
-      أو راسلنا عبر البريد الإلكتروني <a href="mailto:dateslova@gmail.com">dateslova@gmail.com</a>
-    </div>
-
-    <!-- حسابات التواصل -->
-    <div class="socials">
-      <a class="social-ico" href="https://snapchat.com/t/TzlqF3as" target="_blank" rel="noopener" aria-label="سناب شات">
-        <svg viewBox="0 0 24 24"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.135.553-.073.27-.27.405-.55.405h-.03c-.135 0-.313-.031-.523-.074-.343-.075-.768-.135-1.302-.135-.3 0-.615.015-.913.074-.6.104-1.123.464-1.723.882-.853.6-1.826 1.273-3.294 1.273-.06 0-.119-.003-.179-.009l-.045.005c-.06.006-.119.009-.179.009-1.468 0-2.441-.674-3.293-1.273-.601-.418-1.124-.778-1.724-.882-.298-.06-.613-.074-.913-.074-.534 0-.959.06-1.302.135-.21.043-.388.074-.523.074h-.03c-.28 0-.477-.135-.55-.405-.061-.193-.106-.374-.135-.553-.044-.195-.105-.479-.164-.57-1.873-.283-2.906-.702-3.146-1.271-.03-.076-.045-.15-.045-.225-.015-.239.165-.465.42-.509 3.265-.539 4.731-3.878 4.791-4.014l.015-.015c.181-.344.21-.644.12-.868-.194-.45-.883-.675-1.333-.81-.135-.044-.255-.09-.344-.119-.823-.329-1.228-.719-1.213-1.168 0-.359.284-.689.734-.838.15-.061.327-.09.509-.09.12 0 .299.016.464.104.374.181.733.285 1.033.301.198 0 .326-.045.401-.09-.008-.165-.018-.33-.03-.51l-.003-.06c-.104-1.628-.23-3.654.299-4.847C7.859 1.069 11.216.793 12.206.793z"/></svg>
-      </a>
-      <a class="social-ico" href="https://www.tiktok.com/@dateslova" target="_blank" rel="noopener" aria-label="تيك توك">
-        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-      </a>
-      <a class="social-ico" href="https://www.instagram.com/dates_lova/" target="_blank" rel="noopener" aria-label="انستغرام">
-        <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.5.01-4.74.07-.97.04-1.5.21-1.85.34-.46.18-.8.4-1.15.74-.34.35-.56.69-.74 1.15-.13.35-.3.88-.34 1.85-.06 1.24-.07 1.59-.07 4.74s.01 3.5.07 4.74c.04.97.21 1.5.34 1.85.18.46.4.8.74 1.15.35.34.69.56 1.15.74.35.13.88.3 1.85.34 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c.97-.04 1.5-.21 1.85-.34.46-.18.8-.4 1.15-.74.34-.35.56-.69.74-1.15.13-.35.3-.88.34-1.85.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.04-.97-.21-1.5-.34-1.85-.18-.46-.4-.8-.74-1.15-.35-.34-.69-.56-1.15-.74-.35-.13-.88-.3-1.85-.34-1.24-.06-1.59-.07-4.74-.07zm0 2.76a5.46 5.46 0 110 10.92 5.46 5.46 0 010-10.92zm0 9a3.54 3.54 0 100-7.08 3.54 3.54 0 000 7.08zm6.95-9.22a1.28 1.28 0 11-2.56 0 1.28 1.28 0 012.56 0z"/></svg>
-      </a>
-      <a class="social-ico" href="https://www.youtube.com/@dateslova" target="_blank" rel="noopener" aria-label="يوتيوب">
-        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-      </a>
-    </div>
-
-    <div class="footer-bar">
-      المملكة العربية السعودية &nbsp;·&nbsp; <b>شركة سعف طيبة التجارية</b><br>
-      © ٢٠٢٥ Dates lova — جميع الحقوق محفوظة.
-    </div>
-  </div>
-</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>
-/* ===== شريط التنقل: خلفية عند التمرير ===== */
-const nav = document.getElementById('nav');
-addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20));
+{
+const IC={
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6 6 0 0 0-2.5-4.9"/>',
+layers:'<path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5"/>',
+cpu:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 12l3-3 2 2 4-4"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
+scale:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+file:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+hand:'<path d="M8 11V5a1.5 1.5 0 0 1 3 0v5M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7H9a5 5 0 0 1-4-2l-2.5-3.5a1.5 1.5 0 0 1 2.4-1.8L8 15"/>',
+swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+up:'<path d="M12 20V5M5 11l7-7 7 7"/>',
+pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',
+archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+play:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
+out:'<path d="M14 4h6v16h-6M10 8l-4 4 4 4M6 12h10"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+next:'<path d="m15 6-6 6 6 6"/>',prev:'<path d="m9 6 6 6-6 6"/>'
+};
+const ic=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i));
+const $=id=>document.getElementById(id);
 
-/* ===== قائمة الجوال ===== */
-const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
-menuBtn.addEventListener('click', () => {
-  navLinks.classList.toggle('show');
-  menuBtn.setAttribute('aria-expanded', navLinks.classList.contains('show'));
-});
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('show')));
+/* أدوات بناء المحتوى */
+const W=s=>`<span class="who${/تلقائي|آلي/.test(s)?' auto':''}">${s}</span>`;
+const KV=r=>`<div class="kv">${r.map(([k,v,i])=>`<div><b>${i?ic(i):''}${k}</b><span>${v}</span></div>`).join('')}</div>`;
+const TL=(r,cls='')=>`<div class="tiles ${cls}">${r.map(([i,t,d,c])=>`<div class="tile"${c?` style="--k:${c}"`:''}><span class="ti">${ic(i)}</span><b>${t}</b>${d?`<span>${d}</span>`:''}</div>`).join('')}</div>`;
+const STEPS=s=>`<ol class="steps">${s.map(([t,w])=>`<li><p>${t}</p>${w?W(w):''}</li>`).join('')}</ol>`;
+const NOTE=(t,c='')=>`<div class="note ${c}">${t}</div>`;
+const H=t=>`<h3>${t}</h3>`;
+const GOTO=(lbl,attr,i='next')=>`<button class="linkbtn" ${attr}>${lbl}${ic(i)}</button>`;
 
-/* ===== إخفاء شارة رقم الواجهة الرئيسية عند توفر صورة الخلفية ===== */
-(function () {
-  const probe = new Image();
-  probe.onload = () => { const n = document.querySelector('.hero-num'); if (n) n.style.display = 'none'; };
-  probe.src = 'image/1.jpg';
-})();
+/* المجلدات */
+const VOL=[['الأول',[81,186,292,373]],['الثاني',[471,578,670,760]],['الثالث',[843,937,1054,1153]],['الرابع',[1244,1337,1421,1490]],['الخامس',[1606,1700,1795,1908]],['السادس',[2067,2192,2339,2458]]];
+const SC=['var(--a)','var(--b)','var(--c)','var(--d)'],SCH=['#2A8C8C','#23566B','#B98A3E','#8B5E4A'],STN=['الأولى','الثانية','الثالثة','الرابعة'];
+/* الإجراءات */
+const G={A:['أ. التخطيط والقبول','var(--a)'],B:['ب. التسميع والرصد اليومي','var(--b)'],C:['ج. المتابعة ومعالجة التعثر','var(--c)'],D:['د. الاختبارات والتقارير والإغلاق','var(--d)']};
+const SUP='مشرف البرنامج',PM='مدير قسم إدارة المشاريع',TCH='المعلم',FILE='ملف المتابعة (تلقائي)',EX='مشرف الاختبارات',AUTO='آلي';
+const P=[
+{g:'A',i:'cal',t:'التخطيط للدفعة',goal:'التأكد من جاهزية المعلمين والمواد والأدوات قبل فتح التسجيل',own:'مشرف البرنامج، ويعتمد مدير قسم إدارة المشاريع',start:'قرار فتح دفعة جديدة، عادةً بداية الفصل الدراسي',out:'خطة تشغيلية معتمدة بالطاقة الاستيعابية وتاريخ البداية',s:[
+['حصر المعلمين المتاحين وفتراتهم عبر استبيان المعلمين، وتحديد المعلمين الاحتياط',SUP],['حساب الطاقة الاستيعابية: عدد الحلقات المتاحة × 10 طلاب',SUP],['تقدير الحاجة إلى مشرف إضافي: مشرف لكل 100 طالب تقريباً لمتابعة الطلاب والمعلمين',SUP+'، ويعتمد '+PM],['تجهيز المواد: دليل البرنامج، المتن، المعين، المكتبة الصوتية، الخطة التفصيلية',SUP],['تجهيز الأدوات: نموذج التسجيل، ونموذج رصد المعلم بأسماء المعلمين، وملف المتابعة، واختبار النموذج بردّ تجريبي',SUP],['رفع الخطة التشغيلية واعتمادها',PM]],
+note:'لا يُعلَن عن التسجيل قبل اعتماد الخطة واكتمال جاهزية المعلمين والأدوات.'},
+{g:'A',i:'pen',t:'التسجيل والقبول',goal:'قبول المتقدمين المستوفين للشروط في حدود الطاقة الاستيعابية',own:'مشرف البرنامج',start:'اعتماد الخطة التشغيلية (الإجراء 1)',out:'قائمة مقبولين معتمدة في ورقة «الطلاب المقبولين»، وقائمة انتظار',
+meta2:['شروط القبول','ذكر، حافظ للقرآن كاملاً بإتقان، يجيد العربية قراءةً وفهماً ونطقاً، لديه اتصال مستقر وجهاز يدعم واتساب وغرفة التسميع، ويلتزم بالحضور من الأحد إلى الخميس'],s:[
+['نشر الإعلان مع الشروط ومدة البرنامج ومنهجيته',SUP],['التسجيل في النموذج، ثم الانضمام لقروب المرشحين من الرابط الموجود في النموذج، تفادياً للإضافة اليدوية','المتقدم'],['فرز المتقدمين وفق الشروط، والتواصل مع من انضم للقروب دون إكمال النموذج',SUP],['اختبار القرآن: خمسة مقاطع عشوائية موزعة على المصحف، لكل مقطع 20 درجة من 100، والاجتياز 60 فأكثر. يحجز المتقدم موعداً مدته 10 دقائق','لجنة اختبار القرآن'],['إبلاغ غير المجتاز على الخاص بالنتيجة دون الدرجة، ثم حذفه من القروب',SUP],['المقابلة الشخصية مع شرح الأنظمة والسياسات',SUP],['اعتماد القبول في حدود الطاقة، ونقل الفائض إلى قائمة الانتظار',SUP],['اللقاء التعريفي الجماعي: الكتاب، وطريقة الحفظ، وآلية البرنامج، وكلمة تحفيزية','المشرف العام و'+SUP],['إضافة المقبولين إلى ورقة «الطلاب المقبولين» بتاريخ البداية والمجلد، وإرسال دليل البرنامج والمواد',SUP]],
+note:'لا يُرسل إشعار قبول قبل توثيق نتيجتي اختبار القرآن والمقابلة.'},
+{g:'A',i:'grid',t:'توزيع الطلاب وإنشاء الحلقات',goal:'فتح الفترات المناسبة لأغلبية الطلاب، وإسناد كل طالب إلى حلقة',own:'مشرف البرنامج',start:'اعتماد قائمة المقبولين',out:'جدول الحلقات، وقروب لكل حلقة، والمعلم والفترة مسجلان لكل طالب',s:[
+['إرسال نموذج اختيار الفترة (مفضلة وبديلة) بتوقيت مكة المكرمة',SUP],['فتح الفترات المناسبة لأغلبية الطلاب ومطابقتها مع أوقات المعلمين. الحلقة مدتها ساعة، وتتسع لـ10 طلاب',SUP],['إذا زاد طلاب فترة على 10 تُفتح حلقة ثانية بمعلم آخر في الوقت نفسه، وإن تعذّر ذلك يُنقل الطالب إلى فترته البديلة. الأولوية لمن سجّل أولاً',SUP],['لا تقل الحلقة عن 5 طلاب، وإذا قلّ العدد يُضمّ الطلاب إلى حلقة قائمة',SUP],['يُسند لكل معلم احتياط متطوع 3 طلاب كحد أدنى',SUP],['تسجيل المعلم والفترة لكل طالب في ورقة «الطلاب المقبولين»، فيظهر تلقائياً في «توزيع الفترات والمعلمين»',SUP],['نشر جدول الحلقات في القروب العام، وإنشاء قروب لكل حلقة يضم المعلم وطلابه',SUP],['إنشاء رابطي غرفة التسميع وغرفة التعويض ووضعهما في وصف قروب الحلقة، ليسهل دخول الطلاب، وليتمكن المشرف من حضور التسميع متى شاء للتحقق من سلامته',TCH]],
+note:'مثال من الدفعة الحالية: تسع فترات مدة كل منها ساعة، تبدأ في 6:00 و7:15 و8:30 و11:00 صباحاً، و4:15 عصراً، و5:30 و6:45 و7:55 و9:00 مساءً بتوقيت مكة.'},
+{g:'B',i:'mic',t:'جلسة التسميع والرصد',goal:'تسميع المقدار اليومي وتقييمه، وإثبات إنجاز كل طالب',own:'المعلم',start:'موعد الفترة، من الأحد إلى الخميس',out:'ردّ في نموذج الرصد لكل طالب في الحلقة، في اليوم نفسه',s:[
+['تذكير الطلاب بالموعد في قروب الحلقة عند الحاجة، ودخول الغرفة قبل الطلاب',TCH],['كتابة الاسم في محادثة الغرفة فور الدخول، وبه يتحدد ترتيب التسميع','الطالب'],['التحقق من إتمام الحفظ والتكرار والربط والمراجعة، ثم سماع المقدار اليومي دون زيادة',TCH],['تصحيح الأخطاء فور وقوعها، وعدّها حسب معيار الخصم',TCH],['تحفيز الطلاب أثناء الجلسة وفي قروب الحلقة',TCH],['تعبئة نموذج الرصد لكل طالب بالحالة الصحيحة، بما فيهم المستأذنون ومن أتمّ الربط والمراجعة فقط',TCH],['الغائب بلا استئذان لا يُرصد له شيء، فيظهر في ملف المتابعة «متخلفاً»',FILE]],
+note:'الرصد في يوم الجلسة نفسه، لأن تاريخ الرد هو تاريخ الإنجاز في الملف. والرصد المتأخر يسجّل تخلّفاً لا يستحقه الطالب.'},
+{g:'B',i:'hand',t:'الاستئذان والتعويض',goal:'تنظيم غياب الطالب المسبق عن الجلسة، وتعويض ما فاته',own:'المعلم',start:'طلب الطالب الاستئذان من معلمه قبل موعد الجلسة',out:'حالة «مستأذن» في نموذج الرصد، ثم «تعويض واجب التسميع» عند التعويض',s:[
+['طلب الاستئذان من المعلم مباشرة، على الخاص أو في قروب الحلقة، قبل الجلسة مع بيان العذر','الطالب'],['قبول الاستئذان ورصده بحالة «مستأذن» في النموذج',TCH],['حساب استئذانات الشهر لكل طالب. الحد 3 شهرياً، وما زاد يُحتسب يوم تخلّف وتنبيهاً',FILE],['الاتفاق على التعويض: الحفظ يوم الجمعة أو السبت أو بمقدار يومين في يوم، والتسميع في آخر الجلسة إن اتسع الوقت أو في غرفة التعويض',TCH],['رصد جلسة التعويض بحالة «تعويض واجب التسميع»',TCH]],
+note:'الاستئذان بعد انتهاء الجلسة لا يُقبل، ويبقى اليوم يوم تخلّف.'},
+{g:'B',i:'swap',t:'تعذّر المعلم عن الجلسة',goal:'ألّا تتعطل الحلقة عند غياب معلمها',own:'المعلم، ويعتمد مشرف البرنامج',start:'علم المعلم بأنه لن يحضر الجلسة في موعدها',out:'جلسة منفّذة بالتأجيل أو بالمعلم البديل، ومسجّلة لاحتساب المكافأة',s:[
+['إبلاغ مشرف البرنامج وطلاب الحلقة قبل الموعد',TCH],['إن أمكن الحضور لاحقاً في اليوم نفسه تؤجَّل الجلسة، بحد أقصى 3 مرات شهرياً',TCH],['إن تعذّر الحضور نهائياً يُكلَّف المعلم الاحتياطي، ولا يكلّف المعلم بديلاً من تلقاء نفسه',SUP],['إن لم يتوفر بديل تؤجَّل الجلسة لليوم التالي، ولا يُحتسب ذلك تخلّفاً على الطلاب',SUP]],
+note:'الأثر المالي حسب سياسة المعلم: الجلسة المؤجلة المعوّضة تُستحق، والمؤجلة دون تعويض لا تُستحق، والغياب دون تنسيق لا يُستحق ويُتخذ معه إجراء إداري. ويستحق المعلم الاحتياطي الجلسة التي نفّذها.'},
+{g:'C',i:'eye',t:'المتابعة اليومية والتواصل مع المتعثرين',goal:'اكتشاف التعثر مبكراً والتدخل قبل أن يتراكم',own:'مشرف البرنامج',start:'كل يوم عمل، صباح اليوم التالي للجلسات',out:'قائمة المتعثرين، وسجل إجراء لكل حالة في «سجل إجراءات المشرف»',s:[
+['فتح ورقة «متابعة إنجاز الطلاب» وتحديد الفترة، فتظهر حالة كل طالب يوماً بيوم، ومن تجاوز تخلّفه يومين يظهر بعلامة «يحتاج متابعة»',SUP],['مراجعة ورقة «متابعة جلسات التسميع»، وسؤال المعلم عن أي جلسة غير مرصودة قبل اعتبار طلابها متخلفين',SUP],['حضور جلسات عشوائية من رابط الغرفة في وصف قروب الحلقة للتحقق من سلامة التسميع',SUP],['التواصل مع كل متعثر عبر واتساب لمعرفة السبب وتوجيهه',SUP],['توثيق الحالة في «سجل إجراءات المشرف»: التاريخ، السبب، طريقة التواصل، الإجراء، رد الطالب، حالة الإجراء',SUP],['متابعة الحالة حتى تُغلق بإحدى النتائج: أُغلقت الحالة، انسحب، مفصول، لم يتم التجاوب',SUP],['رفع حالات التعثر المستمر (ضعف ضبط، أو تأخر، أو استئذان متكرر)، وتُعامَل بالطريقة نفسها','المعلم ثم المشرف']]},
+{g:'C',i:'alert',t:'التصعيد والفصل',goal:'تطبيق التصعيد بعدل وثبات على من استمر تخلّفه',own:'مشرف البرنامج',start:'ظهور الطالب في ورقة «متابعة الاستئذان والتصعيد» بحالة «مستحق للفصل»',out:'قرار موثّق بالاستمرار أو الفصل، وتحديث حالة الطالب',esc:true,s:[
+['الحساب الشهري: تنبيه عن كل يوم تخلّف، وإنذار عن كل 4 تنبيهات، و«مستحق للفصل» عند 4 إنذارات',FILE],['التواصل مع الطالب عند كل إنذار وتوثيقه، ووضع خطة تعويض فردية عند الحاجة',SUP],['مكالمة أخيرة مع الطالب عند بلوغ 4 إنذارات',SUP],['القرار: إن وُجد عذر مقنع يُلغى الفصل ويستمر الطالب بخطة متابعة، وإلا يُنفَّذ الفصل',SUP],['عند الفصل: تحديث الحالة في «الطلاب المقبولين»، والتوثيق في «سجل إجراءات المشرف»، والإزالة من القروبات، وإبلاغ المعلم',SUP]],
+note:'المكالمة الأخيرة فرصة حقيقية لا إجراء شكلي، ويجوز أن تُلغي قرار الفصل.'},
+{g:'C',i:'pause',t:'التجميد والانسحاب',goal:'الإبقاء على الطالب الجاد في ظرف مؤقت، وتوثيق الانسحاب بوضوح',own:'مشرف البرنامج',start:'طلب من الطالب: ظرف طارئ، أو اختبارات دراسية نهائية، أو رغبة في الانسحاب',out:'قرار تجميد بمدة محددة، أو حالة «انسحب» موثّقة',s:[
+['دراسة الطلب واتخاذ القرار',SUP],['التجميد: يتوقف الحفظ الجديد والربط، ويُعطى الطالب مراجعة يسيرة (10 أوجه)، ولا يُحتسب من حد الاستئذان',SUP],['بعد انتهاء المدة يعود الطالب إلى نقطة توقفه، وتُزاح أيام خطته إلى الأمام','المشرف والمعلم'],['الانسحاب: توثيقه في «سجل إجراءات المشرف» بحالة «انسحب»، وتحديث حالة الطالب، وإزالته من القروبات',SUP]]},
+{g:'D',i:'target',t:'الاختبار المرحلي',goal:'قياس حفظ الطالب وفهمه في نهاية كل مرحلة',own:'مشرف الاختبارات',start:'وصول الطالب إلى آخر حديث في مرحلته كما تظهر ورقة «الاختبارات». الموعد فردي لكل طالب وليس جماعياً',out:'درجة موثّقة، وانتقال للمرحلة التالية أو تفعيل مسار عدم الاجتياز',s:[
+['رصد وصول الطالب لنهاية المرحلة، وإبلاغ مشرف الاختبارات',SUP],['التوقف عن الحفظ الجديد، ومراجعة المرحلة مراجعة مكثفة 4 أيام','الطالب'],['التواصل مع الطالب وتحديد موعده الفردي',EX],['الاختبار الكتابي: يُفتح رابطه في الموعد بمدة محددة ويُغلق آلياً. يقيس الحفظ اللفظي، وفهم المعنى، والراوي والباب',EX],['الاختبار الصوتي من أسئلة يعدّها مشرف الاختبارات. أولوية المختبر: معلم مستقل، ثم معلم آخر، ثم معلم الطالب، ثم مشرف الاختبارات','المختبر'],['توثيق الدرجة ونشر الدرجات في قروب الطلاب',EX],['انتقال الطالب للمرحلة التالية، أو تفعيل مسار عدم الاجتياز',EX]],
+note:'انقطاع الاتصال: يُبلغ الطالب مشرف الاختبارات فوراً، ويقرر هو إعادة الفتح أو رفض العذر. ومن ثبت ضعف اتصاله الدائم تتحول كل اختباراته صوتية.'},
+{g:'D',i:'chart',t:'التقارير ولوحة الشرف',goal:'إطلاع الإدارة أسبوعياً على سير البرنامج، وتحفيز الطلاب الملتزمين',own:'مشرف البرنامج، والتقرير الأسبوعي مؤتمت',start:'الأسبوعي: تلقائياً كل أحد 8 صباحاً عن الأسبوع السابق (السبت – الجمعة). الشهري ولوحة الشرف: نهاية كل شهر',out:'بريد أسبوعي للإدارة بمرفق PDF، وتقرير شهري، ولوحة شرف',s:[
+['تحديث تاريخي ورقة «التقرير الزمني» إلى الأسبوع السابق، وقراءة مؤشراته',AUTO],['مقارنة المؤشرات بآخر 4 أسابيع محفوظة في «سجل التقارير الأسبوعية»، وتصنيف كل مؤشر: تحسن أو تراجع أو ثبات',AUTO],['إنشاء تقرير PDF من 5 صفحات: المؤشرات والملخص التنفيذي، وتحليل الحفظ والحضور، والطلاب والإجراءات، والمقارنة بالأسبوع السابق، والرسوم البيانية',AUTO],['إرسال بريد منسّق للإدارة فيه المؤشرات ورسوم الاتجاه، ومعه التقرير مرفقاً',AUTO],['حفظ أرقام الأسبوع في السجل بعد نجاح الإرسال فقط، ومنع الإرسال المكرر. وعند الفشل تُعاد المحاولة كل ساعة حتى 24 محاولة',AUTO],['مراجعة وصول التقرير، ونشر رسالة شكر للملتزمين في القروب العام',SUP],['شهرياً: ترتيب الطلاب حسب نسبة الالتزام من «التقرير الإجمالي» مع مستوى الضبط بجانبها، ونشر لوحة الشرف',SUP],['إعداد التقرير الشهري مع القرارات (الفصل والانسحاب ومبرراتها) والتوصيات، ورفعه لمدير قسم إدارة المشاريع',SUP]]},
+{g:'D',i:'coin',t:'مكافآت المعلمين',goal:'صرف مكافأة كل معلم عن الجلسات المنفّذة فعلياً',own:'مشرف البرنامج، ويعتمد مدير قسم إدارة المشاريع',start:'نهاية كل شهر',out:'مسير مكافآت معتمد',s:[
+['حصر الجلسات المرصودة لكل معلم من «متابعة جلسات التسميع»، وحالات التأجيل والغياب وجلسات المعلم الاحتياطي',SUP],['احتساب المستحق وفق سياسة المعلم والمقابل المالي، ووحدة الاحتساب فيها الجلسة المنفّذة المرصودة',SUP],['رفع المسير واعتماده',PM]]},
+{g:'D',i:'archive',t:'إغلاق الدفعة',goal:'اعتماد نتائج الدفعة وحفظ سجلاتها والتعلّم منها',own:'مشرف البرنامج، ويعتمد مدير قسم إدارة المشاريع',start:'انتهاء آخر اختبارات المجلد',out:'قائمة المجتازين المعتمدة، والتقرير الختامي، وأرشيف الدفعة',s:[
+['مراجعة نتائج الاختبارات وحالات الفصل والانسحاب والتجميد',SUP+' و'+EX],['اعتماد قائمة المجتازين للمجلد التالي، وتسليم الجوائز والشهادات',SUP],['إعداد التقرير الختامي بالمؤشرات ونتائج الاستبيان والتوصيات',SUP],['حفظ نسخة من ملف المتابعة باسم الدفعة',SUP],['اعتماد التقرير الختامي وإعلان إغلاق الدفعة',PM]]}
+];
+P.forEach((p,i)=>p.no='الإجراء '+(i+1));
 
-/* ===== ظهور العناصر عند التمرير (Intersection Observer) ===== */
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* ===== الأسئلة الشائعة (Accordion) ===== */
-document.querySelectorAll('.faq-q').forEach(q => {
-  q.addEventListener('click', () => {
-    const item = q.parentElement, a = q.nextElementSibling, open = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(it => { it.classList.remove('open'); it.querySelector('.faq-a').style.maxHeight = null; });
-    if (!open) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
-    q.setAttribute('aria-expanded', !open);
-  });
-});
+/* الصلاحيات */
+const ROLE_V={'ن':'ينفّذ','ع':'يعتمد','س':'يُستشار','ب':'يُبلَّغ'};
+const ROLES=['مدير المشاريع','مشرف البرنامج','مشرف الاختبارات','المعلم','لجنة القرآن'];
+const RACI=[
+['التخطيط والقبول',[['الخطة التشغيلية للدفعة','ع','ن','س','س','—'],['فتح التسجيل والفرز','ب','ن، ع','—','—','—'],['اختبار القرآن للمتقدمين','—','ب','—','—','ن'],['القبول النهائي','ب','ع','—','—','س'],['توزيع الطلاب على الفترات','—','ن، ع','—','س','—']]],
+['التشغيل اليومي',[['جلسة التسميع ورصدها','—','ب','—','ن','—'],['استئذان الحلقة والتعويض','—','ب','—','ن، ع','—'],['غياب المعلم وتكليف البديل','—','ع','—','ن','—'],['متابعة المتعثرين والتواصل معهم','—','ن','—','س','—']]],
+['القرارات',[['التجميد المؤقت','—','ن، ع','ب','ب','—'],['الفصل','ب','ن، ع','—','س','—'],['إعادة التسجيل بعد الرسوب المتكرر','—','ع','ن','—','—']]],
+['الاختبارات والتقارير',[['الاختبار المرحلي','—','ب','ن، ع','س','—'],['التقرير الأسبوعي والشهري','ب','ن','س','—','—'],['مسير مكافآت المعلمين','ع','ن','—','—','—'],['إغلاق الدفعة والأرشفة','ع','ن','س','—','—']]]];
+const pill=(role,code)=>{const p=code.split('، ');const k=p.includes('ع')&&p.includes('ن')?'own':p.includes('ع')?'apr':p.includes('ن')?'exe':p.includes('س')?'con':'inf';return `<span class="rp-${k}"><b>${role}</b>${p.map(x=>ROLE_V[x]).join(' و')}</span>`;};
+const RACI_HTML=()=>`<div class="rlegend"><span class="rp-own"><b>ينفّذ ويعتمد</b></span><span class="rp-exe"><b>ينفّذ</b></span><span class="rp-apr"><b>يعتمد</b></span><span class="rp-con"><b>يُستشار</b></span><span class="rp-inf"><b>يُبلَّغ</b></span></div>`+RACI.map(([g,rows])=>`<div class="rgroup"><h4>${g}</h4>${rows.map(r=>`<div class="rrow"><span class="rt">${r[0]}</span><span class="rps">${r.slice(1).map((c,i)=>c==='—'?'':pill(ROLES[i],c)).join('')}</span></div>`).join('')}</div>`).join('');
 
-/* ===== عدّاد الأرقام (بالأرقام الإنجليزية) + نبضة بعد انتهاء العدّ ===== */
-const statIO = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const el = e.target, target = +el.dataset.count, suffix = el.dataset.suffix || '';
-      let cur = 0, step = Math.max(1, Math.ceil(target / 50));
-      const tick = () => {
-        cur += step; if (cur >= target) cur = target;
-        el.textContent = cur + suffix;
-        if (cur < target) requestAnimationFrame(tick);
-        else el.classList.add('done');
-      };
-      tick(); statIO.unobserve(el);
-    }
-  });
-}, { threshold: 0.5 });
-document.querySelectorAll('.stat .num').forEach(el => statIO.observe(el));
+/* مخططات Mermaid */
+const ESC_MMD=`flowchart TB
+A["المعلم يرصد الجلسة"] --> B{"رصد مقبول؟"}
+B -- "نعم" --> C(["يوم إنجاز"])
+B -- "لا" --> D["تنبيه آلي وتواصل المشرف"]
+D --> E["إنذار عن كل 4 تنبيهات"]
+E --> F["إحالة للفصل بعد 4 إنذارات"]
+F --> G["مكالمة المشرف الأخيرة"]
+G --> H{"عذر مقنع؟"}
+H -- "نعم" --> I(["يستمر بخطة متابعة"])
+H -- "لا" --> J(["الفصل وتحديث الحالة"])
+classDef ok fill:#E4F1EA,stroke:#3E8E6C,color:#0F2F33
+classDef bad fill:#F6E4E1,stroke:#B5483F,color:#0F2F33
+classDef key fill:#E0F0EF,stroke:#2A8C8C,stroke-width:2px,color:#0F2F33
+class C,I ok
+class J bad
+class G key`;
+const MAP_MMD=()=>`flowchart TB
+subgraph A["التخطيط والقبول"]
+direction TB
+P1["1 · التخطيط للدفعة"] --> P2["2 · التسجيل والقبول"] --> P3["3 · توزيع الطلاب والحلقات"]
+end
+subgraph B["التسميع والرصد اليومي"]
+direction TB
+P4["4 · جلسة التسميع والرصد"]
+P5["5 · الاستئذان والتعويض"]
+P6["6 · تعذّر المعلم"]
+end
+subgraph C["المتابعة ومعالجة التعثر"]
+direction TB
+P7["7 · المتابعة اليومية"] --> P8["8 · التصعيد والفصل"]
+P9["9 · التجميد والانسحاب"]
+end
+subgraph D["الاختبارات والتقارير والإغلاق"]
+direction TB
+P10["10 · الاختبار المرحلي"]
+P11["11 · التقارير ولوحة الشرف"]
+P12["12 · مكافآت المعلمين"]
+P13["13 · إغلاق الدفعة"]
+end
+P3 --> P4
+P5 -.-> P4
+P6 -.-> P4
+P4 --> P7
+P7 -.-> P9
+P4 --> P10
+P4 --> P11
+P4 --> P12
+P10 --> P13
+P11 --> P13
+classDef a fill:#E0F0EF,stroke:#2A8C8C,color:#0F2F33
+classDef b fill:#DDE8EC,stroke:#23566B,color:#0F2F33
+classDef c fill:#F5EBD8,stroke:#B98A3E,color:#0F2F33
+classDef d fill:#F1E5DF,stroke:#8B5E4A,color:#0F2F33
+class P1,P2,P3 a
+class P4,P5,P6 b
+class P7,P8,P9 c
+class P10,P11,P12,P13 d`;
+let mmdN=0;
+const drawMmd=async(el,code,onNode)=>{
+ if(!window.mermaid){el.innerHTML='<p class="cap">تعذّر تحميل أداة الرسم.</p>';return;}
+ try{const {svg}=await mermaid.render('m'+(++mmdN),code);el.innerHTML=svg;
+  if(onNode)el.querySelectorAll('g.node').forEach(n=>{const m=n.id.match(/-P(\d+)-/);if(m){n.setAttribute('tabindex','0');n.setAttribute('role','button');n.addEventListener('click',()=>onNode(+m[1]-1));n.addEventListener('keydown',e=>{if(e.key==='Enter')onNode(+m[1]-1)});}});
+ }catch(e){el.innerHTML='<p class="cap">تعذّر رسم المخطط.</p>';}
+};
 
-/* ===== كاروسيل الجوال (المنتجات + آراء العملاء) ===== */
-function setupCarousel(trackId, dotsId) {
-  const track = document.getElementById(trackId), dots = document.getElementById(dotsId);
-  if (!track || !dots) return;
-  const cards = Array.from(track.children);
-  dots.innerHTML = '';
-  cards.forEach((_, i) => {
-    const b = document.createElement('button');
-    b.className = 'dot' + (i === 0 ? ' active' : '');
-    b.setAttribute('aria-label', 'الانتقال إلى العنصر ' + (i + 1));
-    b.addEventListener('click', () => cards[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }));
-    dots.appendChild(b);
-  });
-  const dotEls = Array.from(dots.children);
-  let stopped = false;
-  track.addEventListener('scroll', () => {
-    if (!stopped) { track.classList.add('user-scrolled'); stopped = true; }
-    const tr = track.getBoundingClientRect(), center = tr.left + tr.width / 2;
-    let best = 0, bestDist = Infinity;
-    cards.forEach((c, i) => {
-      const r = c.getBoundingClientRect(), cc = r.left + r.width / 2, d = Math.abs(cc - center);
-      if (d < bestDist) { bestDist = d; best = i; }
-    });
-    dotEls.forEach((d, i) => d.classList.toggle('active', i === best));
-  }, { passive: true });
-}
-if (window.matchMedia('(max-width: 768px)').matches) {
-  setupCarousel('prodTrack', 'prodDots');
-  setupCarousel('quotesTrack', 'quoteDots');
+const procHTML=p=>`<div class="meta">
+<div><b>${ic('target')}الهدف</b>${p.goal}</div><div><b>${ic('user')}المسؤول</b>${p.own}</div>
+<div><b>${ic('play')}يبدأ عند</b>${p.start}</div><div><b>${ic('out')}المخرجات</b>${p.out}</div>
+${p.meta2?`<div style="grid-column:1/-1"><b>${ic('check')}${p.meta2[0]}</b>${p.meta2[1]}</div>`:''}</div>
+${p.esc?H('مسار التصعيد')+'<div class="mmd" id="escD"><span class="cap">جاري رسم المخطط…</span></div>':''}
+${H('الخطوات')}${STEPS(p.s)}
+${p.note?NOTE(p.note):''}`;
+
+/* الفصول */
+const CH=[
+{i:'info',k:'var(--deep2)',t:'المقدمة',d:'البرنامج وأهدافه، والغرض من الدليل ونطاقه',h:()=>`
+<p class="lead">يحفظ الطالب يومياً مقداراً محدداً من كتاب الجمع بين الصحيحين، ويُسمّعه في جلسة جماعية مع معلم، ويُختبر في نهاية كل مرحلة. أدوات البرنامج بسيطة ومستقرة: قروبات واتساب وغرف تسميع صوتية، ونموذج رصد إلكتروني وملف متابعة مؤتمت.</p>
+${H('أهداف البرنامج')}${TL([['star','حفّاظ متقنون','حفظ متن الجمع بين الصحيحين مع فهم المعنى العام'],['users','حفظ من أي مكان','متابعة يومية منضبطة لطلاب العلم أينما كانوا'],['layers','نموذج قابل للتكرار','تشغيل موثّق يصلح لبرامج الحفظ الأخرى']])}
+${H('عن هذا الدليل')}${KV([['الغرض','يحدد كيف يُنفَّذ كل عمل، ومن ينفّذه ومن يعتمده، وبأي أداة','target'],['لمن كُتب','لموظف جديد أو جهة تتبنّى البرنامج، فيشغّله دون خبرة سابقة','user'],['النطاق','كل دفعات البرنامج (قسم الرجال)، وجميع الأطراف','layers']])}
+${NOTE('<b>المبدأ الحاكم:</b> الموثوقية والبساطة أهم من تعدّد الميزات. أي أداة جديدة تُسأل قبل اعتمادها: هل تزيد الموثوقية أم تضيف تعقيداً؟')}`},
+{i:'tag',k:'var(--goldd)',t:'المصطلحات',d:'الوجه والربط والمراجعة ويوم الإنجاز وغيرها',h:()=>`<dl class="gl">${[
+['الوجه','وحدة قياس الحفظ، ويُحتسب تقريباً بـ1.9 حديث.'],['المقدار اليومي','نحو وجهين، حديثاً كاملاً أو جزءاً منه بعبارة «من قوله… حتى قوله».'],['الربط','سرد الأحاديث السابقة مباشرة للمحفوظ الجديد.'],['المراجعة البعيدة','سرد المحفوظ القديم من أول الكتاب حتى بداية الربط.'],['المرحلة','جزء من المجلد ينتهي باختبار، ولكل مجلد أربع مراحل.'],['الفترة','موعد ثابت لجلسة التسميع يختاره الطالب.'],['يوم إنجاز','يوم رُصد فيه الطالب: حاضراً، أو معوّضاً، أو متمّاً للربط والمراجعة.'],['يوم تخلّف','يوم بلا رصد، أو باستئذان بعد استنفاد الحد الشهري.']].map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`},
+{i:'users',k:'var(--a)',t:'الأدوار والصلاحيات',d:'من يفعل ماذا، ومن يعتمد كل قرار',h:()=>`
+<p class="lead">فريق صغير: مشرف برنامج يتولى التشغيل والمتابعة، ومشرف اختبارات مستقل، ومعلمون يسمّعون ويرصدون. ولا يوجد قسم رصد مستقل، فرصد المعلم بعد كل جلسة هو سجل الإنجاز نفسه.</p>
+${TL([['star','المشرف العام','القرارات الكبرى، والدرس التربوي الشهري، واللقاء الشهري مع جميع الطلاب','var(--goldd)'],['archive','مدير قسم إدارة المشاريع','اعتماد الخطط والاحتياجات ومكافآت المعلمين، واستلام التقارير','var(--c)'],['eye','مشرف البرنامج','التخطيط، والقبول، والتوزيع، والمتابعة اليومية، وقرارات الفصل والتجميد، والتقارير','var(--a)'],['target','مشرف الاختبارات','إعداد الاختبارات المرحلية وتنفيذها ونشر نتائجها','var(--d)'],['mic','المعلم','التسميع، والتقييم والتحفيز، والرصد، واستئذان الحلقة، والتعويض','var(--b)'],['book','لجنة اختبار القرآن','اختبار حفظ القرآن للمتقدمين، مستقلة عن المعلمين','var(--ok)']],'roles')}
+${NOTE('لا يملك المعلم قرار الفصل، ويرفع الحالة إلى مشرف البرنامج. ولا يُكلَّف معلم بديل إلا باعتماد المشرف.','warn')}
+${H('من يقرر ماذا')}${RACI_HTML()}`},
+{i:'layers',k:'var(--c)',t:'الهيكلة التعليمية',d:'المجلدات ومراحلها، والانتقال بينها، والواجب اليومي',h:()=>`
+<p class="lead">2458 حديثاً في ستة مجلدات، لكل مجلد أربع مراحل تنتهي كل منها باختبار. يبدأ الطالب بالمجلد الأول، ولا ينتقل للتالي إلا باجتياز اختبارات مجلده.</p>
+${H('حجم كل مرحلة بعدد الأحاديث')}<div class="vfig"><canvas id="volChart" aria-label="عدد أحاديث كل مرحلة في كل مجلد"></canvas></div><p class="cap">مرّر أو المس أي جزء لترى نطاق أحاديث المرحلة.</p>
+${H('قواعد الانتقال')}${TL([['pause','4 أيام مراجعة','بعد كل مرحلة، بلا حفظ جديد، ثم الاختبار'],['target','70 من 100','مجموع الاختبارات الأربعة للانتقال إلى المجلد التالي'],['check','80% في كتاب الإيمان','شرط للاستمرار بعد المرحلة الأولى من المجلد الأول'],['users','الدرجات في القروب','تُنشر درجات الاختبارات في قروب الطلاب']])}
+${H('الواجب اليومي للطالب')}<div class="daily">${[['السماع','من المكتبة الصوتية'],['الشرح','من كتاب «المعين»'],['الحفظ','المقدار المحدد في الخطة'],['التكرار','20 مرة غيباً على الأقل'],['الربط','الأحاديث السابقة مباشرة'],['المراجعة','المحفوظ القديم']].map(([t,d],i)=>`<div><em>${i+1}</em><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+${NOTE('لا يوجد إرسال يومي من الطالب: رصد المعلم للجلسة هو إثبات إنجاز اليوم.')}
+${GOTO('مواد البرنامج: الكتاب والشرح والصوتيات','data-go="docs"')}`,after:()=>volChart()},
+{i:'cpu',k:'var(--b)',t:'الأدوات الرقمية',d:'من نموذج الرصد إلى ملف المتابعة والبوابة',h:()=>`
+<p class="lead">كل البيانات تبدأ من مصدر واحد، ولا يُعاد إدخال أي بيان مرتين.</p>
+<div class="chain">${[['pen','نموذج رصد المعلم','يعبّئه المعلم لكل طالب بعد كل جلسة'],['grid','ملف المتابعة','يحسب الالتزام والضبط والتنبيهات آلياً'],['user','بوابة الطالب','يرى فيها الطالب إنجازه، وتصله الإشعارات على جواله'],['chart','لوحة التقارير','للإدارة والزوار'],['mail','التقرير الأسبوعي','بريد مؤتمت للإدارة']].map(([i,t,d])=>`<div><span class="ti">${ic(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+${H('ماذا يسجّل المعلم في كل جلسة')}<div class="chips big">${['حالة الطالب: حاضر، تعويض، ربط ومراجعة فقط، مستأذن','إتمام الحفظ والتكرار','إتمام الربط والمراجعة','مقدار التسميع','مقدار الربط والمراجعة','عدد الأخطاء بأنواعها الثلاثة','ملاحظات'].map(x=>`<span>${x}</span>`).join('')}</div>
+${H('ماذا يقدّم ملف المتابعة')}${TL([['eye','متابعة الطلاب يوماً بيوم','ومن تخلّف أكثر من يومين يظهر «يحتاج متابعة»'],['mic','متابعة جلسات المعلمين','انتظام كل معلم وفترة'],['alert','الاستئذان والتصعيد','التنبيهات والإنذارات وحالة الفصل آلياً'],['pen','سجل إجراءات المشرف','كل تواصل مع متعثر ونتيجته'],['target','الاختبارات','المرحلة التي وصلها كل طالب']])}
+${GOTO('لوحة التقارير والتقرير الأسبوعي','data-go="reports"')}`},
+{i:'scale',k:'var(--bad)',t:'السياسات التشغيلية',d:'الاستئذان، والتقييم، والاختبارات، والتحفيز، والمعلمون',h:()=>`
+${H('الاستئذان')}${KV([['من يعتمده','معلم الحلقة، ويرصده بحالة «مستأذن»','user'],['الحد','3 استئذانات في الشهر، وما زاد يُحتسب يوم تخلّف','cal'],['الموعد','قبل الجلسة، ولا يُقبل بعد انتهائها','alert'],['الاختبارات الدراسية','ليست استئذاناً، بل تجميد مؤقت يعتمده المشرف','pause']])}
+${H('التصعيد')}${TL([['alert','تنبيه','عن كل يوم تخلّف، يُسجَّل آلياً','var(--c)'],['mail','إنذار','عن كل 4 تنبيهات، مع تواصل المشرف','var(--c)'],['user','إحالة للفصل','بعد 4 إنذارات، وتسبقها مكالمة أخيرة','var(--bad)']])}${GOTO('مسار التصعيد كاملاً في الإجراء 8','data-p="7"')}
+${H('التقييم الشهري')}${TL([['up','نسبة الالتزام','أيام الإنجاز ÷ الأيام المفترضة، وهي أساس الترتيب ولوحة الشرف','var(--ok)'],['target','مستوى الضبط','متوسط درجة التسميع من 10، يبيّن ضبط الملتزمين','var(--b)'],['chart','نسبة الإنجاز','ما حُفظ من المجلد، مؤشر متابعة لا يدخل في التقييم','var(--mute)']])}
+${H('تقييم التسميع: الخصم من 10')}<div class="ded">${[['−1','خطأ كامل','أصل المتن أو الراوي، التوقف الطويل، الفتح','var(--bad)'],['−0.5','خطأ نصفي','اللحن الجلي، التردد أو التلعثم','var(--c)'],['−0.25','خطأ ربعي','الخلط بين الأحاديث، إبدال كلمة، اللحن الخفي','var(--goldd)']].map(([n,t,d,c])=>`<div style="--k:${c}"><em>${n}</em><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+${H('عدم اجتياز الاختبار')}<div class="daily">${[['اختبار شامل','على كامل المجلد'],['شهر مراجعة','ثم إعادة الاختبار'],['إعادة التسجيل','من البداية، باعتماد المشرف']].map(([t,d],i)=>`<div><em>${i+1}</em><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+${H('التحفيز')}${TL([['mail','رسالة شكر','أسبوعياً للملتزمين في القروب العام'],['star','لوحة الشرف','شهرياً للأعلى في نسبة الالتزام'],['users','لقاء المشرف العام','شهرياً مع جميع الطلاب'],['book','كتاب الإيمان والمعين','عند اجتياز المرحلة الأولى'],['layers','المجلد الثاني وشهادة الختم','عند اجتياز المجلد الأول'],['check','شهادة الإتمام','عند التخرج من البرنامج']])}
+${H('المعلمون')}${KV([['مدة الجلسة','بين 40 دقيقة وساعة ونصف، ومتوسطها ساعة','cal'],['مقدار التسميع','وجهان يومياً، ولا زيادة إلا بتوجيه الإدارة','mic'],['المكافأة','على الجلسة المنفّذة المرصودة، لا عدد الطلاب ولا الدقائق','coin'],['الاحتياط','المتطوع منهم يُسند له 3 طلاب كحد أدنى','swap']])}
+<p class="cap">تتوقف الدفعة يومي الجمعة والسبت، وفي العشر الأواخر من رمضان والعيدين والعشر الأولى من ذي الحجة.</p>`},
+{i:'chart',k:'var(--ok)',t:'مؤشرات الأداء',d:'ما الذي نقيسه، وكيف يُحسب',h:()=>`
+<p class="lead">كل المؤشرات تُحسب آلياً من ملف المتابعة لأي فترة، ولا يُجمع أي رقم يدوياً.</p>
+${TL([['users','الاستبقاء','المستمرون والمنسحبون والمفصولون، من حالة كل طالب'],['check','الالتزام بالحضور','الأيام المرصودة ÷ (الطلاب × أيام العمل)'],['book','إنجاز الحفظ','أحاديث الحفظ ÷ 1.9 = أوجه، مقارنة بالمستهدف'],['target','مستوى الضبط','متوسط درجات الجلسات من 10'],['layers','التقدم','الطلاب في كل مرحلة، ونسبة الاجتياز في كل اختبار'],['mic','التشغيل','جلسات التسميع المنفّذة لكل معلم'],['eye','المتابعة','الإجراءات المغلقة ÷ إجمالي الإجراءات الإشرافية']])}
+${GOTO('أين تظهر هذه المؤشرات: قسم التقارير','data-go="reports"')}`},
+{i:'alert',k:'var(--c)',t:'إدارة المخاطر',d:'ما قد يعطّل البرنامج وكيف نتداركه',h:()=>`<div class="risks">${[['ضعف الدافعية والتسرب','عالٍ','عالية','متابعة يومية وتواصل مبكر، ولوحة الشرف، وإشعارات البوابة'],['جلسة لم يرصدها المعلم','عالٍ','متوسطة','مراجعة جلسات المعلمين قبل التواصل مع الطلاب، وربط المكافأة بالرصد'],['غياب معلم فجأة','عالٍ','متوسطة','معلم احتياطي جاهز'],['تسرّب أسئلة الاختبارات','عالٍ','عالية','تدوير بنك الأسئلة بين الدفعات'],['ارتباط التشغيل بشخص واحد','عالٍ','متوسطة','هذا الدليل، ومؤشرات آلية'],['انقطاع وسيلة التسميع','عالٍ','منخفضة','وسيلة بديلة متفق عليها مسبقاً'],['تفاوت التقييم بين المعلمين','متوسط','متوسطة','معيار خصم موحد، ومقارنة الضبط بين الحلقات'],['فقد بيانات الرصد','عالٍ','منخفضة','ملف سحابي بصلاحيات محددة، ونسخة لكل دفعة']].map(([t,im,pr,m])=>`<div><b>${t}</b><span class="bd l${im==='عالٍ'?3:2}">التأثير ${im}</span><span class="bd l${pr==='عالية'?3:pr==='متوسطة'?2:1}">الاحتمال ${pr}</span><p>${ic('check')}${m}</p></div>`).join('')}</div>`},
+{i:'file',k:'var(--d)',t:'النماذج',d:'النماذج المستخدمة، وفي أي إجراء',h:()=>TL([['pen','نموذج التسجيل','بيانات المتقدم وإقراره بالشروط · الإجراء 2'],['book','رصد اختبار القرآن','درجات المقاطع الخمسة · الإجراء 2'],['user','نتيجة المقابلة','مقبول أو مرفوض أو مؤجل · الإجراء 2'],['cal','اختيار الفترة','المفضلة والبديلة بتوقيت مكة · الإجراء 3'],['users','استبيان المعلمين','المؤهلات والفترات المتاحة · الإجراء 1'],['mic','رصد المعلم','حالة كل طالب ونتيجته · الإجراء 4'],['eye','سجل إجراءات المشرف','كل تواصل مع متعثر · الإجراء 7'],['target','الاختبار الكتابي','مؤقت ويُغلق آلياً · الإجراء 10']])}
+];
+
+/* مخطط المجلدات */
+let vChart=null;
+const volChart=()=>{
+ const c=$('volChart');if(!c||!window.Chart)return;
+ const cs=getComputedStyle(document.body),ink=cs.color,mute=cs.getPropertyValue('--mute').trim()||'#55696B';
+ Chart.defaults.font.family='Tajawal, Tahoma, sans-serif';
+ const ds=STN.map((n,i)=>({label:'المرحلة '+n,backgroundColor:SCH[i],borderRadius:4,data:VOL.map(([,s],v)=>{const st=i?s[i-1]:(v?VOL[v-1][1][3]:0);return s[i]-st;})}));
+ vChart=new Chart(c,{type:'bar',data:{labels:VOL.map(v=>'المجلد '+v[0]),datasets:ds},options:{indexAxis:'y',maintainAspectRatio:false,responsive:true,
+  scales:{x:{stacked:true,reverse:true,grid:{color:'rgba(120,130,130,.15)'},ticks:{color:mute}},y:{stacked:true,position:'right',grid:{display:false},ticks:{color:ink,font:{weight:'700'}}}},
+  plugins:{legend:{rtl:true,position:'bottom',labels:{color:ink,boxWidth:12,boxHeight:12}},tooltip:{rtl:true,callbacks:{label:x=>{const v=x.dataIndex,i=x.datasetIndex,s=VOL[v][1],st=(i?s[i-1]:(v?VOL[v-1][1][3]:0))+1;return ` ${x.dataset.label}: ${x.raw} حديثاً (من ${st} إلى ${s[i]})`;}}}}}});
+};
+
+/* البطاقات والأقسام */
+const card=(p,i)=>`<button class="card" style="--k:${G[p.g][1]}" data-p="${i}" data-aos="fade-up"><span class="ic">${ic(p.i)}</span><span class="no">${p.no}</span><h3>${p.t}</h3><p>${p.goal}</p><span class="go">افتح البطاقة ${ic('next')}</span></button>`;
+$('chGrid').innerHTML=CH.map((c,i)=>`<button class="card ch" data-c="${i}" data-aos="fade-up"><span class="ic">${ic(c.i)}</span><span class="no">الفصل ${i+1}</span><h3>${c.t}</h3><p>${c.d}</p><span class="go">افتح الفصل ${ic('next')}</span></button>`).join('');
+
+const J=[['pen','التسجيل','نموذج وقروب المرشحين',1],['mic','اختبار القرآن','5 مقاطع، والاجتياز 60 من 100',1],['user','المقابلة','وشرح الأنظمة والسياسات',1],['play','اللقاء التعريفي','ثم استلام المواد',1],['grid','الحلقة','فترة ومعلم وقروب',2],['book','الحفظ اليومي','ورصد المعلم كل جلسة',3],['target','الاختبار المرحلي','بعد 4 أيام مراجعة',9],['up','المجلد التالي','بمجموع 70 من 100 فأكثر',9]];
+$('path').innerHTML=J.map(([i,t,s,p])=>`<button class="stp" data-p="${p}" data-aos="fade-up"><span class="ic">${ic(i)}</span><b>${t}</b><span>${s}</span><span class="lk">${P[p].t} ${ic('next')}</span></button>`).join('');
+
+const SCHED=[['mail','التقرير الأسبوعي','كل أحد 8 صباحاً','الإدارة بالبريد','var(--a)'],['star','رسالة الشكر ولوحة الشرف','أسبوعياً وشهرياً','القروب العام','var(--a)'],['target','درجات الاختبارات','بعد كل اختبار','قروب الطلاب','var(--a)'],['file','التقرير الشهري','نهاية كل شهر','مدير قسم إدارة المشاريع','var(--a)'],['archive','التقرير الختامي','عند إغلاق الدفعة','مدير قسم إدارة المشاريع','var(--a)'],['chart','لوحة التقارير','حيّة دائماً','الإدارة والزوار','var(--a)']];
+$('sched').innerHTML=SCHED.map(([i,t,w,a,k])=>`<div class="sc" style="--k:${k}" data-aos="fade-up"><span class="ti">${ic(i)}</span><b>${t}</b><em>${w}</em><span>${a}</span></div>`).join('');
+
+const DOCS=[['book','دليل وخطة البرنامج','دليل الطالب وخطته · PDF','https://drive.google.com/file/d/1YXmakKN2D9fAgU7d-vQ6wcDtE-jQmgnW/view?usp=sharing','var(--a)'],['layers','كتاب الجمع بين الصحيحين','المجلد الأول · PDF','https://drive.google.com/file/d/1960iDRhMGYdM6vgvZDiKib3V0tjsBQC3/view?usp=sharing','var(--a)'],['file','المعين على فهم الصحيحين','شرح المجلد الأول · PDF','https://drive.google.com/file/d/13TMibmHrNvxcixVhBwfmwSHxdQ5X1qD-/view?usp=sharing','var(--a)'],['mic','صوتي الجمع بين الصحيحين','تلاوة المجلد الأول · تيليجرام','https://t.me/hofaz1/242','var(--a)'],['star','ملتقى النهرين على شرح الصحيحين','شرح مساند · PDF','https://drive.google.com/file/d/1Yzd_psI3YzHBh_WQp-X4wMfRShi8CPa1/view?usp=sharing','var(--a)']];
+$('docsMain').innerHTML=DOCS.map(([i,t,s,u,k])=>`<a class="doc" style="--k:${k}" href="${u}" target="_blank" rel="noopener" data-aos="fade-up"><span class="ti">${ic(i)}</span><span><b>${t}</b><small>${s}</small></span>${ic('next')}</a>`).join('');
+
+/* الإجراءات: فلترة وطريقة العرض */
+let filt='all';
+const renderP=()=>{$('pGrid').innerHTML=P.map((p,i)=>filt==='all'||p.g===filt?card(p,i):'').join('');refreshAos();};
+$('tabs').innerHTML=`<button class="tab" style="--k:var(--deep2)" data-g="all" aria-pressed="true"><em></em>الكل</button>`+Object.entries(G).map(([g,[n,c]])=>`<button class="tab" style="--k:${c}" data-g="${g}" aria-pressed="false"><em></em>${n}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;filt=b.dataset.g;$('tabs').querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t===b));renderP();});
+$('vCards').innerHTML=ic('grid')+'بطاقات';$('vMap').innerHTML=ic('layers')+'مخطط';
+let mapDone=false;
+const setView=m=>{$('vCards').setAttribute('aria-pressed',m==='cards');$('vMap').setAttribute('aria-pressed',m==='map');$('pGrid').hidden=m==='map';$('tabs').hidden=m==='map';$('pMap').hidden=m!=='map';$('mHint').hidden=m!=='map';
+ if(m==='map'&&!mapDone){mapDone=true;drawMmd($('pMap'),MAP_MMD(),i=>open('p',i));}};
+$('vCards').onclick=()=>setView('cards');$('vMap').onclick=()=>setView('map');
+
+/* النافذة المنبثقة مع شريط التقدم */
+const M=$('mod');let mode=null,idx=0,last=null;const seen={c:new Set(),p:new Set()};
+$('mX').innerHTML=ic('x');
+const show=()=>{
+ const isP=mode==='p',list=isP?P:CH,it=list[idx];
+ seen[mode].add(idx);
+ const k=isP?G[it.g][1]:'var(--deep2)';
+ $('sheet').style.setProperty('--k',k);
+ $('mI').innerHTML=ic(it.i);
+ $('mS').textContent=isP?G[it.g][0]:'فصول الدليل';
+ $('mT').textContent=it.t;
+ if(vChart){vChart.destroy();vChart=null;}
+ $('mB').innerHTML=isP?procHTML(it):it.h();
+ $('mB').scrollTop=0;
+ if(!isP&&it.after)it.after();
+ if(isP&&it.esc)drawMmd($('escD'),ESC_MMD);
+ const n=list.length,read=seen[mode].size,left=n-read;
+ $('pA').innerHTML=`<b>${isP?it.no:'الفصل '+(idx+1)}</b> من ${n}`;
+ $('pB').textContent=left?`اطّلعت على ${read} · بقي ${left}`:'اطّلعت على الكل';
+ $('segs').innerHTML=list.map((x,i)=>`<button class="${i===idx?'cur':seen[mode].has(i)?'done':''}" data-j="${i}" title="${isP?x.no+': ':''}${x.t}" aria-label="${x.t}"${i===idx?' aria-current="step"':''}></button>`).join('');
+ const pv=list[idx-1],nx=list[idx+1];
+ $('mP').innerHTML=ic('prev')+'السابق';$('mP').style.visibility=pv?'visible':'hidden';
+ $('mN').innerHTML=(nx?'التالي<span class="nt">: '+nx.t+'</span>':'إنهاء')+ic(nx?'next':'check');
+ try{history.replaceState(null,'','#'+(isP?'p':'ch')+(idx+1))}catch(e){}
+};
+const open=(m,i)=>{if(!M.classList.contains('on'))last=document.activeElement;mode=m;idx=i;M.classList.add('on');document.body.style.overflow='hidden';show();$('mX').focus();};
+const close=()=>{M.classList.remove('on');document.body.style.overflow='';if(vChart){vChart.destroy();vChart=null;}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(last&&document.contains(last))last.focus();};
+$('segs').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){idx=+b.dataset.j;show();}});
+document.addEventListener('click',e=>{
+ const go=e.target.closest('[data-go]');if(go){close();setTimeout(()=>document.getElementById(go.dataset.go).scrollIntoView({behavior:'smooth'}),60);return;}
+ const c=e.target.closest('[data-c]'),p=e.target.closest('[data-p]');if(c)open('c',+c.dataset.c);else if(p)open('p',+p.dataset.p);});
+$('mX').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close();});
+$('mP').onclick=()=>{if(idx>0){idx--;show();}};
+$('mN').onclick=()=>{const l=mode==='p'?P:CH;if(idx<l.length-1){idx++;show();}else close();};
+document.addEventListener('keydown',e=>{if(!M.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')$('mN').click();if(e.key==='ArrowRight'&&idx>0)$('mP').click();});
+const fromHash=()=>{const m=location.hash.match(/^#(ch|p)(\d+)$/);if(m){const n=+m[2]-1,l=m[1]==='p'?P:CH;if(n>=0&&n<l.length)open(m[1]==='p'?'p':'c',n);}};
+
+/* المكتبات */
+if(window.mermaid)mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',flowchart:{curve:'basis',htmlLabels:true,padding:12},themeVariables:{fontFamily:'Tajawal, Tahoma, sans-serif',fontSize:'15px',primaryColor:'#E0F0EF',primaryBorderColor:'#2A8C8C',primaryTextColor:'#0F2F33',lineColor:'#7A8788',clusterBkg:'#F6F3EC',clusterBorder:'#CBB994',edgeLabelBackground:'#FFFFFF',titleColor:'#0F2F33'}});
+function refreshAos(){if(window.AOS)AOS.refreshHard();}
+if(window.AOS&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('aos-on');AOS.init({once:true,duration:550,offset:20,easing:'ease-out'});}
+renderP();
+window.addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
 </body>
